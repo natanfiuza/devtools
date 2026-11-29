@@ -1819,4 +1819,185 @@ return [
             'summary' => 'Removed: {masked} · Invalid: {invalid}',
         ],
     ],
+
+    'ddl-to-migration' => [
+        'name' => 'DDL to migration',
+        'description' => 'Turn CREATE TABLE, CREATE INDEX and ALTER TABLE into Laravel migrations, one per table, with columns, keys and indexes in the framework idiom.',
+        'keywords' => 'ddl, sql, migration, laravel, schema, database, create table',
+        'intro' => 'Paste or open a DDL and get one migration per table, with id, timestamps, foreign keys and indexes in the Laravel idiom. MySQL, PostgreSQL, SQL Server and SQLite each have their own reader; whatever the DDL has that the migration does not cover shows up as a warning, not as silence. Everything runs in your browser: nothing you paste here is sent to the server.',
+
+        'panes' => [
+            'input' => 'Your DDL',
+            'output' => 'Migrations',
+        ],
+
+        'dialect' => 'Dialect',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'SQL file',
+        'states' => [
+            'no_tables' => 'The DDL has no CREATE TABLE: there is no migration to generate.',
+        ],
+
+        'warnings_title' => 'Warnings ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Unsupported statement: {detail}',
+            'unsupported-construct' => 'Unsupported construct in {table}: {detail}',
+            'schema-prefix-stripped' => 'Schema prefix removed from {table}: {detail}',
+            'unknown-table' => 'Table {table} is referenced outside the DDL ({detail}).',
+            'duplicate-table' => 'Table repeated in the DDL: {table} (the second one was ignored).',
+            'fk-missing-table' => 'The foreign key of {table} ({column}) points to {detail}, which is not in the DDL.',
+            'type-unsupported' => 'Type "{detail}" of {table}.{column} is not supported: the column was commented out.',
+            'default-expression-skipped' => 'The DEFAULT of {table}.{column} is an expression and was omitted: {detail}',
+            'fk-external' => 'The foreign key of {table} ({column}) points to {detail}, outside the DDL.',
+            'fk-unmapped' => 'The foreign key of {table} ({column}) does not follow the {detail} convention: the factory used the value 1.',
+            'fk-cycle' => 'Foreign key cycle: {detail}',
+            'singular-uncertain' => 'The singular of {table} is not reliable: the model name became "{detail}".',
+        ],
+
+        'errors' => [
+            'empty' => 'The DDL is empty.',
+            'unterminated-string' => 'Unterminated string.',
+            'unterminated-comment' => 'Unterminated comment.',
+            'unterminated-identifier' => 'Unterminated identifier.',
+            'unreadable-table' => 'I could not read the CREATE TABLE for {table}.',
+        ],
+        'error_at' => 'Line {line}, column {column}: {message}',
+
+        'stats' => [
+            'tables' => 'Tables: {count}',
+            'columns' => 'Columns: {count}',
+            'warnings' => 'Warnings: {count}',
+        ],
+    ],
+
+    'schema-mock-data' => [
+        'name' => 'Sample data',
+        'description' => 'Generate Laravel factories and a seeder with deterministic data from your DDL: the same seed and schema always give the same output.',
+        'keywords' => 'mock, fake, factory, seeder, seed, data, laravel, schema',
+        'intro' => 'Paste or open a DDL, choose the seed and how many rows per table, and get one Factory per table plus the DemoSeeder. Values follow the column type and name, the seed repeats the same data and foreign keys respect the insert order. Everything runs in your browser: nothing you paste here is sent to the server.',
+
+        'panes' => [
+            'input' => 'Your DDL',
+            'output' => 'Factories and seeder',
+        ],
+
+        'dialect' => 'Dialect',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'SQL file',
+
+        'controls' => [
+            'seed' => 'Seed',
+            'rows' => 'Rows per table',
+            'seed_error' => 'The seed must be an integer from {min} to {max}.',
+            'rows_error' => 'Rows must be an integer from {min} to {max}.',
+        ],
+
+        'states' => [
+            'no_tables' => 'The DDL has no CREATE TABLE: there is no data to generate.',
+        ],
+
+        'warnings_title' => 'Warnings ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Unsupported statement: {detail}',
+            'unsupported-construct' => 'Unsupported construct in {table}: {detail}',
+            'schema-prefix-stripped' => 'Schema prefix removed from {table}: {detail}',
+            'unknown-table' => 'Table {table} is referenced outside the DDL ({detail}).',
+            'duplicate-table' => 'Table repeated in the DDL: {table} (the second one was ignored).',
+            'fk-missing-table' => 'The foreign key of {table} ({column}) points to {detail}, which is not in the DDL.',
+            'type-unsupported' => 'Type "{detail}" of {table}.{column} is not supported: the column was left out of the mock.',
+            'default-expression-skipped' => 'The DEFAULT of {table}.{column} is an expression and was omitted: {detail}',
+            'fk-external' => 'The foreign key of {table} ({column}) points to {detail}, outside the DDL.',
+            'fk-unmapped' => 'The foreign key of {table} ({column}) does not follow the {detail} convention: the factory used the value 1.',
+            'fk-cycle' => 'Foreign key cycle: {detail}',
+            'singular-uncertain' => 'The singular of {table} is not reliable: the model name became "{detail}".',
+        ],
+
+        'errors' => [
+            'empty' => 'The DDL is empty.',
+            'unterminated-string' => 'Unterminated string.',
+            'unterminated-comment' => 'Unterminated comment.',
+            'unterminated-identifier' => 'Unterminated identifier.',
+            'unreadable-table' => 'I could not read the CREATE TABLE for {table}.',
+        ],
+        'error_at' => 'Line {line}, column {column}: {message}',
+
+        'stats' => [
+            'tables' => 'Tables: {count}',
+            'columns' => 'Columns: {count}',
+            'rows' => 'Rows: {count}',
+            'warnings' => 'Warnings: {count}',
+        ],
+    ],
+
+    'sql-explain' => [
+        'name' => 'Execution plan reader',
+        'description' => 'Read the EXPLAIN output from MySQL, PostgreSQL, SQLite or SQL Server: the tree, the costs and the structural findings, with a report ready to copy.',
+        'keywords' => 'explain, execution plan, query plan, performance, mysql, postgres, sqlite, sql server',
+        'intro' => 'Paste or open your database execution plan and see the operation tree with table, index, rows and cost. The findings point at what the plan shows - full scan, sort, temporary table and materialization - without inventing a threshold, and the report comes out ready to copy. Everything runs in your browser: nothing you paste here is sent to the server.',
+
+        'panes' => [
+            'input' => 'Your plan',
+            'output' => 'Reading',
+        ],
+
+        'dialect' => 'Dialect',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+        'formats' => [
+            'text' => 'Text',
+            'json' => 'JSON',
+            'xml' => 'XML',
+        ],
+
+        'file_types' => 'Plan (.txt, .json, .xml)',
+        'actions' => [
+            'copy_report' => 'Copy report',
+        ],
+
+        'summary' => 'Plan from {dialect} as {format}: {nodes} node(s), {findings} finding(s)',
+
+        'findings_title' => 'Findings ({count})',
+        'findings' => [
+            'full-scan' => 'Full scan: the query read the whole table.',
+            'target' => 'Table {target}.',
+            'available' => 'The index {available} existed and was not used.',
+            'sort' => 'Sort: the database had to order the result.',
+            'temporary' => 'Temporary table: the database stored an intermediate result.',
+            'materialization' => 'Materialized subquery: the intermediate result was stored.',
+            'plan-warning' => 'Warning from the plan itself.',
+            'detail' => 'Detail: {detail}',
+            'none' => 'No structural findings in the plan.',
+        ],
+
+        'errors' => [
+            'unrecognized-plan' => 'I could not recognize a {dialect} plan. Check the dialect and the format (text, JSON or XML).',
+        ],
+
+        'stats' => [
+            'nodes' => 'Nodes: {count}',
+            'findings' => 'Findings: {count}',
+        ],
+
+        'report' => [
+            'title' => 'Execution plan from {dialect} ({format})',
+            'nodes' => 'Nodes',
+            'findings' => 'Findings',
+        ],
+    ],
 ];

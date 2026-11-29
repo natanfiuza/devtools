@@ -1,0 +1,130 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#conteudo"
+        - text: Ir para o conteúdo
+      - banner [aria-hidden]:
+        - generic:
+          - link:
+            - /url: /pt-br
+            - generic: devtools_
+            - generic: devtools
+          - navigation:
+            - link:
+              - /url: /pt-br
+              - text: Ferramentas
+            - link:
+              - /url: /pt-br/pricing
+              - text: Planos
+          - generic:
+            - button:
+              - generic: Buscar ferramentas
+              - generic: Ctrl K
+            - button:
+              - generic: Português (Brasil)
+            - button [expanded]
+            - link:
+              - /url: /pt-br/login
+              - text: Entrar
+      - main:
+        - generic:
+          - navigation [aria-hidden]:
+            - list:
+              - listitem:
+                - link:
+                  - /url: /pt-br
+                  - text: Ferramentas
+              - listitem [aria-hidden]
+              - listitem:
+                - link [disabled]: DDL para migration
+          - generic [aria-hidden]:
+            - generic:
+              - heading [level=1]: DDL para migration
+            - paragraph: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+            - paragraph: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+          - generic:
+            - generic:
+              - generic [aria-hidden]:
+                - generic:
+                  - button: Exemplo
+                  - button: Abrir arquivo
+                  - button: Limpar
+                  - generic:
+                    - button: Copiar
+                    - button: Baixar
+              - generic:
+                - generic:
+                  - generic [aria-hidden]:
+                    - heading [level=2]: Seu DDL
+                    - generic:
+                      - combobox:
+                        - generic: MySQL
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic [aria-hidden]:
+                            - generic [aria-hidden]:
+                              - generic: "1"
+                            - textbox:
+                              - generic: "CREATE TABLE `audit` (`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `note` VARCHAR(200) NULL, PRIMARY KEY (`id`));"
+                      - button [aria-hidden]
+                - separator [aria-hidden]
+                - generic [aria-hidden]:
+                  - generic:
+                    - heading [level=2]: Migrations
+                  - generic:
+                    - generic:
+                      - generic:
+                        - tablist:
+                          - tab [selected]: audit
+                        - generic:
+                          - paragraph: 2026_11_28_054932_create_audit_table.php
+                          - generic: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('audit', function (Blueprint $table): void { $table->id(); $table->string('note', 200)->nullable(); }); } public function down(): void { Schema::dropIfExists('audit'); } };"
+              - generic [aria-hidden]:
+                - paragraph: "Tabelas: 1 · Colunas: 2"
+      - contentinfo [aria-hidden]:
+        - generic:
+          - generic:
+            - paragraph: © 2026 devtools · Todos os direitos reservados.
+            - navigation:
+              - link:
+                - /url: /pt-br/api-docs
+                - text: API
+              - link:
+                - /url: /pt-br/docs/badgeforge
+                - text: Docs do BadgeForge
+              - link:
+                - /url: /pt-br/privacy
+                - text: Privacidade
+              - link:
+                - /url: /pt-br/terms
+                - text: Termos
+              - link:
+                - /url: /pt-br/donate
+                - text: Doar
+              - link:
+                - /url: /pt-br/contact
+                - text: Contato
+              - button: Cookies
+            - generic:
+              - generic: Idioma
+              - button:
+                - generic: Português (Brasil)
+          - generic:
+            - paragraph: Newsletter
+            - paragraph: Novidades das ferramentas, de vez em quando. Sem spam.
+            - generic:
+              - generic:
+                - generic: E-mail
+                - textbox:
+                  - /placeholder: voce@exemplo.com
+              - button: Inscrever
+      - region "Notifications alt+T":
+        - list
+  - menu "Tema" [active] [ref=f3e109]:
+    - group [ref=f3e110]:
+      - menuitemradio "Claro" [ref=f3e111]
+      - menuitemradio "Escuro" [ref=f3e112]
+      - menuitemradio "Sistema" [checked] [ref=f3e113]

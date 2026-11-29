@@ -1,0 +1,126 @@
+- generic [ref=e3]:
+  - link "Ir para o conteúdo" [ref=e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "devtools devtools" [ref=e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=e8]: devtools_
+        - generic [ref=e9]: devtools
+      - navigation "Ferramentas" [ref=e10]:
+        - link "Ferramentas" [ref=e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=e14]:
+          - generic [ref=e18]: Buscar ferramentas
+          - generic [ref=e19]: Ctrl K
+        - button "Mudar idioma" [ref=e20]:
+          - generic [ref=e21]: Português (Brasil)
+        - button "Tema" [ref=e22]
+        - link "Entrar" [ref=e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - navigation "breadcrumb" [ref=e26]:
+        - list [ref=e27]:
+          - listitem [ref=e28]:
+            - link "Ferramentas" [ref=e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=e30]
+          - listitem [ref=e33]:
+            - link "DDL para migration" [disabled] [ref=e34]
+      - generic [ref=e35]:
+        - heading "DDL para migration" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=e67]:
+        - generic [ref=e69]:
+          - button "Exemplo" [active] [ref=e70]
+          - button "Abrir arquivo" [ref=e71]
+          - button "Limpar" [ref=e99]
+          - generic [ref=e72]:
+            - button "Copiar" [ref=e100]
+            - button "Baixar" [ref=e101]
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - generic [ref=e75]:
+              - heading "Seu DDL" [level=2] [ref=e76]
+              - combobox "Dialeto" [ref=e78]:
+                - generic: SQLite
+            - generic [ref=e80]:
+              - generic [ref=e83]:
+                - generic [ref=e85]:
+                  - generic [ref=e86]: "1"
+                  - generic [ref=e194]: "2"
+                  - generic [ref=e195]: "3"
+                  - generic [ref=e205]: "4"
+                  - generic [ref=e206]: "5"
+                  - generic [ref=e207]: "6"
+                  - generic [ref=e299]: "7"
+                  - generic [ref=e300]: "8"
+                  - generic [ref=e301]: "9"
+                  - generic [ref=e302]: "10"
+                  - generic [ref=e303]: "11"
+                  - generic [ref=e304]: "12"
+                  - generic [ref=e305]: "13"
+                  - generic [ref=e306]: "14"
+                - textbox [ref=e89]:
+                  - generic [ref=e90]: "-- Diario de exemplo: usuarios e notas com REFERENCES inline"
+                  - generic [ref=e271]: CREATE TABLE users (
+                  - generic [ref=e272]: id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  - generic [ref=e307]: email TEXT NOT NULL UNIQUE,
+                  - generic [ref=e308]: name TEXT NOT NULL
+                  - generic [ref=e309]: );
+                  - generic [ref=e311]: CREATE TABLE notes (
+                  - generic [ref=e312]: id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  - generic [ref=e313]: user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                  - generic [ref=e314]: body TEXT NOT NULL,
+                  - generic [ref=e315]: created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                  - generic [ref=e316]: );
+              - button "Choose File" [ref=e91]
+          - separator "Redimensionar os painéis" [ref=e92]
+          - generic [ref=e94]:
+            - heading "Migrations" [level=2] [ref=e96]
+            - generic [ref=e170]:
+              - tablist [ref=e171]:
+                - tab "users" [selected] [ref=e318]
+                - tab "notes" [ref=e319]
+              - generic [ref=e175]:
+                - paragraph [ref=e176]: 2026_11_28_054552_create_users_table.php
+                - generic [ref=e177]: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('users', function (Blueprint $table): void { $table->increments('id'); $table->text('email')->unique(); $table->text('name'); }); } public function down(): void { Schema::dropIfExists('users'); } };"
+        - paragraph [ref=e179]: "Tabelas: 2 · Colunas: 7"
+  - contentinfo [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - paragraph [ref=e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=e46]:
+          - link "API" [ref=e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Idioma
+          - button "Mudar idioma" [ref=e56]:
+            - generic [ref=e57]: Português (Brasil)
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Newsletter
+        - paragraph [ref=e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - generic [ref=e63]: E-mail
+            - textbox "E-mail" [ref=e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=e65]
+  - region "Notifications alt+T":
+    - list

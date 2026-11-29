@@ -1,0 +1,18 @@
+{
+    "slug": "schema-mock-data",
+    "status": "available",
+    "category": "sql",
+    "icon": "flask-conical",
+    "order": 190,
+    "keywords": [
+        "mock",
+        "fake",
+        "factory",
+        "seeder",
+        "seed",
+        "ddl",
+        "sql",
+        "laravel",
+        "schema"
+    ]
+}

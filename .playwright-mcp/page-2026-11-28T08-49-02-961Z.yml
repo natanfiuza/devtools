@@ -1,0 +1,172 @@
+- generic [ref=f2e3]:
+  - link "Ir para o conteúdo" [ref=f2e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - link "devtools devtools" [ref=f2e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=f2e8]: devtools_
+        - generic [ref=f2e9]: devtools
+      - navigation "Ferramentas" [ref=f2e10]:
+        - link "Ferramentas" [ref=f2e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=f2e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=f2e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=f2e14]:
+          - generic [ref=f2e18]: Buscar ferramentas
+          - generic [ref=f2e19]: Ctrl K
+        - button "Mudar idioma" [ref=f2e20]:
+          - generic [ref=f2e21]: Português (Brasil)
+        - button "Tema" [ref=f2e22]
+        - link "Entrar" [ref=f2e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=f2e24]:
+    - generic [ref=f2e25]:
+      - navigation "breadcrumb" [ref=f2e26]:
+        - list [ref=f2e27]:
+          - listitem [ref=f2e28]:
+            - link "Ferramentas" [ref=f2e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=f2e30]
+          - listitem [ref=f2e33]:
+            - link "Leitor de plano de execução" [disabled] [ref=f2e34]
+      - generic [ref=f2e35]:
+        - heading "Leitor de plano de execução" [level=1] [ref=f2e40]
+        - paragraph [ref=f2e41]: "Leia o EXPLAIN do MySQL, PostgreSQL, SQLite ou SQL Server: a árvore, os custos e os achados estruturais, com um relatório pronto para copiar."
+        - paragraph [ref=f2e42]: "Cole ou abra o plano de execução do seu banco e veja a árvore de operações com tabela, índice, linhas e custo. Os achados apontam o que o plano mostra - varredura completa, ordenação, tabela temporária e materialização - sem inventar limiar, e o relatório sai pronto para copiar. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=f2e68]:
+        - generic [ref=f2e70]:
+          - button "Exemplo" [active] [ref=f2e71]
+          - button "Abrir arquivo" [ref=f2e72]
+          - button "Limpar" [ref=f2e73]
+          - button "Copiar relatório" [ref=f2e75]
+        - generic [ref=f2e76]:
+          - generic [ref=f2e77]:
+            - generic [ref=f2e78]:
+              - heading "Seu plano" [level=2] [ref=f2e79]
+              - combobox "Dialeto" [ref=f2e81]:
+                - generic: SQL Server
+            - generic [ref=f2e83]:
+              - generic [ref=f2e86]:
+                - generic [ref=f2e88]:
+                  - generic [ref=f2e89]: "1"
+                  - generic [ref=f2e90]: "2"
+                  - generic [ref=f2e91]: "3"
+                  - generic [ref=f2e92]: "4"
+                  - generic [ref=f2e272]: "5"
+                  - generic [ref=f2e273]: "6"
+                  - generic [ref=f2e274]: "7"
+                  - generic [ref=f2e275]: "8"
+                  - generic [ref=f2e276]: "9"
+                  - generic [ref=f2e277]: "10"
+                  - generic [ref=f2e278]: "11"
+                  - generic [ref=f2e279]: "12"
+                  - generic [ref=f2e280]: "13"
+                  - generic [ref=f2e281]: "14"
+                  - generic [ref=f2e282]: "15"
+                  - generic [ref=f2e283]: "16"
+                  - generic [ref=f2e284]: "17"
+                  - generic [ref=f2e285]: "18"
+                  - generic [ref=f2e286]: "19"
+                  - generic [ref=f2e287]: "20"
+                  - generic [ref=f2e288]: "21"
+                  - generic [ref=f2e289]: "22"
+                  - generic [ref=f2e290]: "23"
+                  - generic [ref=f2e291]: "24"
+                  - generic [ref=f2e292]: "25"
+                  - generic [ref=f2e293]: "26"
+                  - generic [ref=f2e294]: "27"
+                - textbox [ref=f2e97]:
+                  - generic [ref=f2e244]: <?xml version="1.0" encoding="utf-16"?>
+                  - generic [ref=f2e295]: <ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.539" Build="16.0.1000.6">
+                  - generic [ref=f2e296]: <BatchSequence>
+                  - generic [ref=f2e297]: <Batch>
+                  - generic [ref=f2e298]: <Statements>
+                  - generic [ref=f2e299]: <StmtSimple StatementText="SELECT ...">
+                  - generic [ref=f2e300]: <QueryPlan CachedPlanSize="32">
+                  - generic [ref=f2e301]: <RelOp NodeId="0" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="20" EstimatedTotalSubtreeCost="0.03">
+                  - generic [ref=f2e302]: <NestedLoops>
+                  - generic [ref=f2e303]: <RelOp NodeId="1" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="50" EstimatedTotalSubtreeCost="0.01">
+                  - generic [ref=f2e304]: <IndexScan>
+                  - generic [ref=f2e305]: <Object Database="[shop]" Schema="[dbo]" Table="[users]" Index="[PK_users]" />
+                  - generic [ref=f2e306]: </IndexScan>
+                  - generic [ref=f2e307]: </RelOp>
+                  - generic [ref=f2e308]: <RelOp NodeId="2" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="1" EstimatedTotalSubtreeCost="0.02">
+                  - generic [ref=f2e309]: <IndexSeek>
+                  - generic [ref=f2e310]: <Object Database="[shop]" Schema="[dbo]" Table="[orders]" Index="[idx_orders_user_id]" />
+                  - generic [ref=f2e311]: </IndexSeek>
+                  - generic [ref=f2e312]: </RelOp>
+                  - generic [ref=f2e313]: </NestedLoops>
+                  - generic [ref=f2e314]: </RelOp>
+                  - generic [ref=f2e315]: </QueryPlan>
+                  - generic [ref=f2e316]: </StmtSimple>
+                  - generic [ref=f2e317]: </Statements>
+                  - generic [ref=f2e318]: </Batch>
+                  - generic [ref=f2e319]: </BatchSequence>
+                  - generic [ref=f2e320]: </ShowPlanXML>
+              - button "Choose File" [ref=f2e104]
+          - separator "Redimensionar os painéis" [ref=f2e105]
+          - generic [ref=f2e107]:
+            - heading "Leitura" [level=2] [ref=f2e109]
+            - generic [ref=f2e111]:
+              - paragraph [ref=f2e112]: "Plano do SQL Server em XML: 3 nó(s), 1 achado(s)"
+              - status [ref=f2e113]:
+                - paragraph [ref=f2e114]: Achados (1)
+                - list [ref=f2e115]:
+                  - listitem [ref=f2e321]: "Varredura completa: a consulta leu a tabela inteira. Tabela users."
+              - list [ref=f2e118]:
+                - listitem [ref=f2e119]:
+                  - generic [ref=f2e120]:
+                    - generic [ref=f2e121]: Nested Loops
+                    - generic [ref=f2e322]: rows=20
+                    - generic [ref=f2e323]: cost=0.03
+                  - paragraph [ref=f2e324]: "Logical: Inner Join"
+                - listitem [ref=f2e247]:
+                  - generic [ref=f2e248]:
+                    - generic [ref=f2e249]: Clustered Index Scan
+                    - generic [ref=f2e250]: users
+                    - generic [ref=f2e251]: PK_users
+                    - generic [ref=f2e325]: rows=50
+                    - generic [ref=f2e326]: cost=0.01
+                - listitem [ref=f2e253]:
+                  - generic [ref=f2e254]:
+                    - generic [ref=f2e255]: Index Seek
+                    - generic [ref=f2e327]: orders
+                    - generic [ref=f2e328]: idx_orders_user_id
+                    - generic [ref=f2e329]: rows=1
+                    - generic [ref=f2e330]: cost=0.02
+        - paragraph [ref=f2e135]: "Nós: 3 · Achados: 1"
+  - contentinfo [ref=f2e43]:
+    - generic [ref=f2e44]:
+      - generic [ref=f2e45]:
+        - paragraph [ref=f2e46]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=f2e47]:
+          - link "API" [ref=f2e48] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=f2e49] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=f2e50] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=f2e51] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=f2e52] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=f2e53] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=f2e54]
+        - generic [ref=f2e55]:
+          - generic [ref=f2e56]: Idioma
+          - button "Mudar idioma" [ref=f2e57]:
+            - generic [ref=f2e58]: Português (Brasil)
+      - generic [ref=f2e59]:
+        - paragraph [ref=f2e60]: Newsletter
+        - paragraph [ref=f2e61]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=f2e62]:
+          - generic [ref=f2e63]:
+            - generic [ref=f2e64]: E-mail
+            - textbox "E-mail" [ref=f2e65]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=f2e66]
+  - region "Notifications alt+T":
+    - list

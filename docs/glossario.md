@@ -211,5 +211,13 @@
 - Macro do cron: atalho (`@yearly`, `@annually`, `@monthly`, `@weekly`, `@daily`, `@midnight`, `@hourly`) que vale pelos cinco campos e sozinho; campo depois da macro e erro, nunca soma silenciosa (ADR-181).
 - Semantica Vixie: regra do cron classico para o dia - quando dia do mes e dia da semana estao ambos restritos, a data casa se qualquer um dos dois casar; `*` (inclusive com passo) nao restringe, e `0` e `7` sao domingo (ADR-181).
 - Chave sensivel: chave de `.env` cujo nome tem um segmento da lista aprovada (`KEY`, `SECRET`, `PASSWORD`, `PASS`, `TOKEN`, `AUTH`, `CREDENTIAL`, `DSN`, `PRIVATE`, `PASSWD`, `PWD`) ou cujo valor e uma URL com `user:senha@`; so o valor dela e esvaziado no `.env.example`, com a chave e a linha no aviso (ADR-181).
+- DDL: comandos que definem o schema de um banco (`CREATE TABLE`, `CREATE INDEX`, `ALTER TABLE`); a tool le um subconjunto documentado por dialeto e avisa o que nao cobre, em vez de descartar em silencio (ADR-182).
+- Migracao: arquivo PHP versionado do Laravel que cria ou altera uma tabela (`Schema::create`/`Schema::dropIfExists`); o `ddl-to-migration` gera uma por tabela, com timestamp na ordem topologica de FK (ADR-182).
+- Factory: classe do Laravel (`Database\Factories`) que descreve um registro falso de um modelo; o `schema-mock-data` gera uma por tabela a partir do DDL (ADR-182).
+- Seeder: classe do Laravel (`Database\Seeders`) que insere dados de exemplo em ordem; o `DemoSeeder` gerado insere as linhas com os FKs ja existentes, sem desligar constraints (ADR-182).
+- Plano de execucao: descricao que o banco devolve para mostrar como executa uma consulta — a arvore de operacoes, o acesso (varredura, indice), as linhas e o custo; o `sql-explain` le o plano colado, sem consultar o banco (ADR-182).
+- EXPLAIN: comando de cada banco que produz o plano de execucao em texto, JSON ou XML; a tool aceita os formatos que o dialeto escolhido produz e recusa o resto com erro nomeado (ADR-182).
+- Achado estrutural: apontamento derivado do proprio plano — varredura completa (com o indice que existia e nao foi usado), ordenacao, tabela temporaria, materializacao e avisos do plano — sem limiar de linhas ou custo inventado (ADR-182).
+- Semente: numero que inicia o gerador de dados do mock; a mesma semente, o mesmo DDL e o mesmo numero de linhas produzem sempre a mesma saida (ADR-182).
 
 

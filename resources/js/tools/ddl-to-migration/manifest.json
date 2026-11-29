@@ -1,0 +1,18 @@
+{
+    "slug": "ddl-to-migration",
+    "status": "available",
+    "category": "sql",
+    "icon": "table-properties",
+    "order": 180,
+    "keywords": [
+        "ddl",
+        "sql",
+        "migration",
+        "schema",
+        "mysql",
+        "postgresql",
+        "sqlserver",
+        "sqlite",
+        "laravel"
+    ]
+}

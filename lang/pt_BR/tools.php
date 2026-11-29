@@ -1818,4 +1818,185 @@ return [
             'summary' => 'Removidas: {masked} · Inválidas: {invalid}',
         ],
     ],
+
+    'ddl-to-migration' => [
+        'name' => 'DDL para migration',
+        'description' => 'Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.',
+        'keywords' => 'ddl, sql, migration, laravel, schema, banco, create table',
+        'intro' => 'Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor.',
+
+        'panes' => [
+            'input' => 'Seu DDL',
+            'output' => 'Migrations',
+        ],
+
+        'dialect' => 'Dialeto',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'Arquivo .sql',
+        'states' => [
+            'no_tables' => 'O DDL não tem CREATE TABLE: não há migration para gerar.',
+        ],
+
+        'warnings_title' => 'Avisos ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Comando não suportado: {detail}',
+            'unsupported-construct' => 'Construto não suportado em {table}: {detail}',
+            'schema-prefix-stripped' => 'Prefixo de schema removido de {table}: {detail}',
+            'unknown-table' => 'A tabela {table} é citada fora do DDL ({detail}).',
+            'duplicate-table' => 'Tabela repetida no DDL: {table} (a segunda foi ignorada).',
+            'fk-missing-table' => 'A chave estrangeira de {table} ({column}) aponta para {detail}, que não está no DDL.',
+            'type-unsupported' => 'Tipo "{detail}" de {table}.{column} não suportado: a coluna saiu comentada.',
+            'default-expression-skipped' => 'O DEFAULT de {table}.{column} é uma expressão e foi omitido: {detail}',
+            'fk-external' => 'A chave estrangeira de {table} ({column}) aponta para {detail}, fora do DDL.',
+            'fk-unmapped' => 'A chave estrangeira de {table} ({column}) não segue a convenção de {detail}: a factory usou o valor 1.',
+            'fk-cycle' => 'Ciclo de chaves estrangeiras: {detail}',
+            'singular-uncertain' => 'O singular de {table} não é confiável: o nome do modelo ficou "{detail}".',
+        ],
+
+        'errors' => [
+            'empty' => 'O DDL está vazio.',
+            'unterminated-string' => 'String sem fechamento.',
+            'unterminated-comment' => 'Comentário sem fechamento.',
+            'unterminated-identifier' => 'Identificador sem fechamento.',
+            'unreadable-table' => 'Não consegui ler o CREATE TABLE de {table}.',
+        ],
+        'error_at' => 'Linha {line}, coluna {column}: {message}',
+
+        'stats' => [
+            'tables' => 'Tabelas: {count}',
+            'columns' => 'Colunas: {count}',
+            'warnings' => 'Avisos: {count}',
+        ],
+    ],
+
+    'schema-mock-data' => [
+        'name' => 'Dados de demonstração',
+        'description' => 'Gere factories e um seeder do Laravel com dados determinísticos a partir do seu DDL: a mesma semente e o mesmo esquema dão sempre a mesma saída.',
+        'keywords' => 'mock, fake, factory, seeder, seed, dados, laravel, schema',
+        'intro' => 'Cole ou abra um DDL, escolha a semente e quantas linhas por tabela, e receba uma Factory por tabela mais o DemoSeeder. Os valores seguem o tipo e o nome da coluna, a semente repete o mesmo dado e as chaves estrangeiras respeitam a ordem de inserção. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor.',
+
+        'panes' => [
+            'input' => 'Seu DDL',
+            'output' => 'Factories e seeder',
+        ],
+
+        'dialect' => 'Dialeto',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'Arquivo .sql',
+
+        'controls' => [
+            'seed' => 'Semente',
+            'rows' => 'Linhas por tabela',
+            'seed_error' => 'A semente precisa ser um inteiro de {min} a {max}.',
+            'rows_error' => 'As linhas precisam ser um inteiro de {min} a {max}.',
+        ],
+
+        'states' => [
+            'no_tables' => 'O DDL não tem CREATE TABLE: não há dados para gerar.',
+        ],
+
+        'warnings_title' => 'Avisos ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Comando não suportado: {detail}',
+            'unsupported-construct' => 'Construto não suportado em {table}: {detail}',
+            'schema-prefix-stripped' => 'Prefixo de schema removido de {table}: {detail}',
+            'unknown-table' => 'A tabela {table} é citada fora do DDL ({detail}).',
+            'duplicate-table' => 'Tabela repetida no DDL: {table} (a segunda foi ignorada).',
+            'fk-missing-table' => 'A chave estrangeira de {table} ({column}) aponta para {detail}, que não está no DDL.',
+            'type-unsupported' => 'Tipo "{detail}" de {table}.{column} não suportado: a coluna saiu do mock.',
+            'default-expression-skipped' => 'O DEFAULT de {table}.{column} é uma expressão e foi omitido: {detail}',
+            'fk-external' => 'A chave estrangeira de {table} ({column}) aponta para {detail}, fora do DDL.',
+            'fk-unmapped' => 'A chave estrangeira de {table} ({column}) não segue a convenção de {detail}: a factory usou o valor 1.',
+            'fk-cycle' => 'Ciclo de chaves estrangeiras: {detail}',
+            'singular-uncertain' => 'O singular de {table} não é confiável: o nome do modelo ficou "{detail}".',
+        ],
+
+        'errors' => [
+            'empty' => 'O DDL está vazio.',
+            'unterminated-string' => 'String sem fechamento.',
+            'unterminated-comment' => 'Comentário sem fechamento.',
+            'unterminated-identifier' => 'Identificador sem fechamento.',
+            'unreadable-table' => 'Não consegui ler o CREATE TABLE de {table}.',
+        ],
+        'error_at' => 'Linha {line}, coluna {column}: {message}',
+
+        'stats' => [
+            'tables' => 'Tabelas: {count}',
+            'columns' => 'Colunas: {count}',
+            'rows' => 'Linhas: {count}',
+            'warnings' => 'Avisos: {count}',
+        ],
+    ],
+
+    'sql-explain' => [
+        'name' => 'Leitor de plano de execução',
+        'description' => 'Leia o EXPLAIN do MySQL, PostgreSQL, SQLite ou SQL Server: a árvore, os custos e os achados estruturais, com um relatório pronto para copiar.',
+        'keywords' => 'explain, plano de execução, query plan, performance, mysql, postgres, sqlite, sql server',
+        'intro' => 'Cole ou abra o plano de execução do seu banco e veja a árvore de operações com tabela, índice, linhas e custo. Os achados apontam o que o plano mostra - varredura completa, ordenação, tabela temporária e materialização - sem inventar limiar, e o relatório sai pronto para copiar. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor.',
+
+        'panes' => [
+            'input' => 'Seu plano',
+            'output' => 'Leitura',
+        ],
+
+        'dialect' => 'Dialeto',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+        'formats' => [
+            'text' => 'Texto',
+            'json' => 'JSON',
+            'xml' => 'XML',
+        ],
+
+        'file_types' => 'Plano (.txt, .json, .xml)',
+        'actions' => [
+            'copy_report' => 'Copiar relatório',
+        ],
+
+        'summary' => 'Plano do {dialect} em {format}: {nodes} nó(s), {findings} achado(s)',
+
+        'findings_title' => 'Achados ({count})',
+        'findings' => [
+            'full-scan' => 'Varredura completa: a consulta leu a tabela inteira.',
+            'target' => 'Tabela {target}.',
+            'available' => 'O índice {available} existia e não foi usado.',
+            'sort' => 'Ordenação: o banco precisou ordenar o resultado.',
+            'temporary' => 'Tabela temporária: o banco guardou um resultado intermediário.',
+            'materialization' => 'Subconsulta materializada: o resultado intermediário foi gravado.',
+            'plan-warning' => 'Aviso do próprio plano.',
+            'detail' => 'Detalhe: {detail}',
+            'none' => 'Nenhum achado estrutural no plano.',
+        ],
+
+        'errors' => [
+            'unrecognized-plan' => 'Não reconheci um plano do {dialect}. Confira o dialeto e o formato (texto, JSON ou XML).',
+        ],
+
+        'stats' => [
+            'nodes' => 'Nós: {count}',
+            'findings' => 'Achados: {count}',
+        ],
+
+        'report' => [
+            'title' => 'Plano de execução do {dialect} ({format})',
+            'nodes' => 'Nós',
+            'findings' => 'Achados',
+        ],
+    ],
 ];

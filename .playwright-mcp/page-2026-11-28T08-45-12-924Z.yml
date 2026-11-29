@@ -1,0 +1,138 @@
+- generic [ref=e3]:
+  - link "Ir para o conteúdo" [ref=e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "devtools devtools" [ref=e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=e8]: devtools_
+        - generic [ref=e9]: devtools
+      - navigation "Ferramentas" [ref=e10]:
+        - link "Ferramentas" [ref=e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=e14]:
+          - generic [ref=e18]: Buscar ferramentas
+          - generic [ref=e19]: Ctrl K
+        - button "Mudar idioma" [ref=e20]:
+          - generic [ref=e21]: Português (Brasil)
+        - button "Tema" [ref=e22]
+        - link "Entrar" [ref=e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - navigation "breadcrumb" [ref=e26]:
+        - list [ref=e27]:
+          - listitem [ref=e28]:
+            - link "Ferramentas" [ref=e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=e30]
+          - listitem [ref=e33]:
+            - link "DDL para migration" [disabled] [ref=e34]
+      - generic [ref=e35]:
+        - heading "DDL para migration" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=e67]:
+        - generic [ref=e69]:
+          - button "Exemplo" [ref=e70]
+          - button "Abrir arquivo" [ref=e71]
+          - button "Limpar" [ref=e99]
+          - generic [ref=e72]:
+            - button "Copiar" [ref=e100]
+            - button "Baixar" [ref=e101]
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - generic [ref=e75]:
+              - heading "Seu DDL" [level=2] [ref=e76]
+              - combobox "Dialeto" [active] [ref=e78]:
+                - generic: SQL Server
+            - generic [ref=e80]:
+              - generic [ref=e83]:
+                - generic [ref=e85]:
+                  - generic [ref=e86]: "1"
+                  - generic [ref=e194]: "2"
+                  - generic [ref=e195]: "3"
+                  - generic [ref=e205]: "4"
+                  - generic [ref=e206]: "5"
+                  - generic [ref=e207]: "6"
+                  - generic [ref=e208]: "7"
+                  - generic [ref=e209]: "8"
+                  - generic [ref=e210]: "9"
+                  - generic [ref=e211]: "10"
+                  - generic [ref=e212]: "11"
+                  - generic [ref=e213]: "12"
+                  - generic [ref=e214]: "13"
+                  - generic [ref=e215]: "14"
+                  - generic [ref=e216]: "15"
+                  - generic [ref=e217]: "16"
+                  - generic [ref=e218]: "17"
+                  - generic [ref=e219]: "18"
+                  - generic [ref=e220]: "19"
+                  - generic [ref=e221]: "20"
+                  - generic [ref=e222]: "21"
+                - textbox [ref=e89]:
+                  - generic [ref=e90]: "-- Blog de exemplo: usuarios, posts e a FK separada em ALTER TABLE"
+                  - generic [ref=e200]: CREATE TABLE users (
+                  - generic [ref=e223]: id serial PRIMARY KEY,
+                  - generic [ref=e224]: email character varying(255) NOT NULL,
+                  - generic [ref=e225]: name character varying(120) NOT NULL,
+                  - generic [ref=e226]: created_at timestamp with time zone NOT NULL
+                  - generic [ref=e227]: );
+                  - generic [ref=e229]: CREATE TABLE posts (
+                  - generic [ref=e230]: id serial PRIMARY KEY,
+                  - generic [ref=e231]: user_id integer NOT NULL,
+                  - generic [ref=e232]: title character varying(160) NOT NULL,
+                  - generic [ref=e233]: body text,
+                  - generic [ref=e234]: published_at timestamp with time zone
+                  - generic [ref=e235]: );
+                  - generic [ref=e237]: CREATE INDEX posts_user_idx ON posts (user_id);
+                  - generic [ref=e239]: ALTER TABLE posts
+                  - generic [ref=e240]: ADD CONSTRAINT posts_user_fk FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE;
+              - button "Choose File" [ref=e91]
+          - separator "Redimensionar os painéis" [ref=e92]
+          - generic [ref=e94]:
+            - heading "Migrations" [level=2] [ref=e96]
+            - generic [ref=e170]:
+              - tablist [ref=e171]:
+                - tab "users" [ref=e242]
+                - tab "posts" [selected] [ref=e243]
+              - generic [ref=e175]:
+                - paragraph [ref=e176]: 2026_11_28_054513_create_posts_table.php
+                - generic [ref=e177]: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('posts', function (Blueprint $table): void { $table->increments('id'); $table->unsignedInteger('user_id')->constrained()->cascadeOnDelete(); $table->string('title', 160); $table->text('body')->nullable(); $table->timestampTz('published_at')->nullable(); $table->index(['user_id'], 'posts_user_idx'); }); } public function down(): void { Schema::dropIfExists('posts'); } };"
+        - paragraph [ref=e179]: "Tabelas: 2 · Colunas: 9"
+  - contentinfo [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - paragraph [ref=e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=e46]:
+          - link "API" [ref=e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Idioma
+          - button "Mudar idioma" [ref=e56]:
+            - generic [ref=e57]: Português (Brasil)
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Newsletter
+        - paragraph [ref=e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - generic [ref=e63]: E-mail
+            - textbox "E-mail" [ref=e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=e65]
+  - region "Notifications alt+T":
+    - list

@@ -3,6 +3,53 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versoes por fase do [SPEC](docs/SPEC.md); datas em AAAA-MM-DD.
 
+## Programa Futuro F3: banco e schema - 2026-11-28
+
+A F3 do Programa Futuro ([ROADMAP](docs/ROADMAP.md), ADR-179) entrega tres
+tools 100% no navegador: nada do que se cola sai do navegador, e nao ha cota,
+retencao nem log de conteudo. As decisoes de implementacao estao na
+[ADR-182](docs/adr/ADR-182-futuro-fase-3-banco-schema.md) e o aceite em
+[docs/acceptance/FUTURO-FASE-3.md](docs/acceptance/FUTURO-FASE-3.md).
+
+### Adicionado
+
+- **DDL para migration** (`ddl-to-migration`): motor de DDL proprio (sem
+  dependencia) com tokenizador por dialeto — MySQL, PostgreSQL, SQL Server e
+  SQLite — e um subconjunto documentado de `CREATE TABLE`, `CREATE [UNIQUE]
+  INDEX` e `ALTER TABLE ... ADD CONSTRAINT`; uma aba por tabela com
+  `Schema::create`, colunas na ordem do DDL, `id()`/`increments()`,
+  `timestamps()`/`timestampsTz()`, `foreignId()->constrained()`, enum/json/
+  uuid/decimal/binary/ip nativos e indices compostos explicitos. Tipo
+  desconhecido vira `// TODO` com aviso, e o que o subconjunto nao cobre
+  (view, trigger, procedure, CHECK, coluna gerada) aparece no banner, nunca em
+  silencio; as migrations recebem timestamp na ordem topologica de FK.
+- **Dados de exemplo** (`schema-mock-data`): uma `Factory` por tabela e um
+  `DemoSeeder` deterministicos por semente (0-999999999, inicial 42) e linhas
+  por tabela (1-200, inicial 10), com PRNG `mulberry32` semeado por FNV-1a de
+  `semente:tabela`; valores por tipo e por nome de coluna, unicidade em
+  `unique`/`email`, FKs na ordem topologica sem desligar constraints,
+  auto-relacionamento para a linha anterior, aviso de ciclo e de singular
+  incerto.
+- **Leitor de plano de execucao** (`sql-explain`): formato detectado pelo
+  conteudo (JSON, XML ou texto) dentro do dialeto escolhido, com parsers para
+  MySQL (texto e JSON), PostgreSQL (texto e JSON), SQLite (texto) e SQL Server
+  (ShowPlanXML); arvore com tabela, indice, linhas e custo como vieram, e
+  achados estruturais sem limiar inventado — varredura completa (com o indice
+  que existia e nao foi usado), ordenacao, tabela temporaria, materializacao e
+  avisos do proprio plano — mais o relatorio de texto para copiar.
+- **Registro, i18n e SEO**: os tres manifestos na categoria `sql` (ordens 180,
+  190 e 200), icones `table-properties`, `flask-conical` e `gauge`, blocos
+  completos nos cinco idiomas e as tres imagens OG 1200x1200.
+
+### Notas
+
+- Sem migration, sem endpoint e sem dependencia nova: as tres tools sao codigo
+  de cliente, i18n, manifestos e imagens OG.
+- As duas tools de schema usam o worker acima de 128 KiB, com a mesma funcao
+  pura na thread principal; o `sql-explain` e sincrono.
+- O motor de DDL e compartilhado por `ddl-to-migration` e `schema-mock-data`
+  (e nao por um import entre tools): vive em `resources/js/lib/ddl/`.
+
 ## Programa Futuro F2: CLI e ambiente - 2026-11-25
 
 A F2 do Programa Futuro ([ROADMAP](docs/ROADMAP.md), ADR-179) entrega tres

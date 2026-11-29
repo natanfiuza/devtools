@@ -1,0 +1,110 @@
+- generic [ref=f5e3]:
+  - link "Ir para o conteúdo" [ref=f5e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=f5e5]:
+    - generic [ref=f5e6]:
+      - link "devtools devtools" [ref=f5e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=f5e8]: devtools_
+        - generic [ref=f5e9]: devtools
+      - navigation "Ferramentas" [ref=f5e10]:
+        - link "Ferramentas" [ref=f5e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=f5e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=f5e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=f5e14]:
+          - generic [ref=f5e18]: Buscar ferramentas
+          - generic [ref=f5e19]: Ctrl K
+        - button "Mudar idioma" [ref=f5e20]:
+          - generic [ref=f5e21]: Português (Brasil)
+        - button "Tema" [ref=f5e22]
+        - link "Entrar" [ref=f5e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=f5e24]:
+    - generic [ref=f5e25]:
+      - navigation "breadcrumb" [ref=f5e26]:
+        - list [ref=f5e27]:
+          - listitem [ref=f5e28]:
+            - link "Ferramentas" [ref=f5e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=f5e30]
+          - listitem [ref=f5e33]:
+            - link "DDL para migration" [disabled] [ref=f5e34]
+      - generic [ref=f5e35]:
+        - heading "DDL para migration" [level=1] [ref=f5e39]
+        - paragraph [ref=f5e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=f5e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=f5e81]:
+        - generic [ref=f5e83]:
+          - button "Exemplo" [ref=f5e84]
+          - button "Abrir arquivo" [ref=f5e85]
+          - button "Limpar" [ref=f5e86]
+          - generic [ref=f5e87]:
+            - button "Copiar" [ref=f5e88]
+            - button "Baixar" [ref=f5e89]
+        - generic [ref=f5e90]:
+          - generic [ref=f5e91]:
+            - generic [ref=f5e92]:
+              - heading "Seu DDL" [level=2] [ref=f5e93]
+              - combobox "Dialeto" [active] [ref=f5e95]:
+                - generic: SQLite
+            - generic [ref=f5e97]:
+              - generic [ref=f5e100]:
+                - generic [ref=f5e102]:
+                  - generic [ref=f5e103]: "1"
+                  - generic [ref=f5e104]: "2"
+                  - generic [ref=f5e105]: "3"
+                - textbox [ref=f5e108]:
+                  - generic [ref=f5e109]: "CREATE TABLE `places` (`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `area` GEOMETRY, PRIMARY KEY (`id`)) ENGINE=InnoDB;"
+                  - generic [ref=f5e110]: "CREATE VIEW `places_v` AS SELECT id FROM places;"
+              - button "Choose File" [ref=f5e112]
+          - separator "Redimensionar os painéis" [ref=f5e113]
+          - generic [ref=f5e115]:
+            - heading "Migrations" [level=2] [ref=f5e117]
+            - generic [ref=f5e119]:
+              - status [ref=f5e120]:
+                - paragraph [ref=f5e121]: Avisos (2)
+                - list [ref=f5e124]:
+                  - listitem [ref=f5e125]: "Comando não suportado: view"
+                  - listitem [ref=f5e126]: "Tipo \"GEOMETRY\" de places.area não suportado: a coluna saiu comentada."
+              - generic [ref=f5e127]:
+                - tablist [ref=f5e128]:
+                  - tab "places" [selected] [ref=f5e129]
+                - generic [ref=f5e130]:
+                  - paragraph [ref=f5e131]: 2026_11_28_055132_create_places_table.php
+                  - generic [ref=f5e132]: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('places', function (Blueprint $table): void { $table->id(); // TODO: tipo \"GEOMETRY\" nao suportado }); } public function down(): void { Schema::dropIfExists('places'); } };"
+        - paragraph [ref=f5e134]: "Tabelas: 1 · Colunas: 2 · Avisos: 2"
+  - contentinfo [ref=f5e42]:
+    - generic [ref=f5e43]:
+      - generic [ref=f5e44]:
+        - paragraph [ref=f5e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=f5e46]:
+          - link "API" [ref=f5e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=f5e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=f5e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=f5e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=f5e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=f5e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=f5e53]
+        - generic [ref=f5e54]:
+          - generic [ref=f5e55]: Idioma
+          - button "Mudar idioma" [ref=f5e56]:
+            - generic [ref=f5e57]: Português (Brasil)
+      - generic [ref=f5e58]:
+        - paragraph [ref=f5e59]: Newsletter
+        - paragraph [ref=f5e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=f5e61]:
+          - generic [ref=f5e62]:
+            - generic [ref=f5e63]: E-mail
+            - textbox "E-mail" [ref=f5e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=f5e65]
+  - region "Notifications alt+T":
+    - list
