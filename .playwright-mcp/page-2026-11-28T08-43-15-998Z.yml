@@ -1,0 +1,70 @@
+- generic [ref=e3]:
+  - link "Ir para o conteúdo" [ref=e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "devtools devtools" [ref=e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=e8]: devtools_
+        - generic [ref=e9]: devtools
+      - navigation "Ferramentas" [ref=e10]:
+        - link "Ferramentas" [ref=e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=e14]:
+          - generic [ref=e18]: Buscar ferramentas
+          - generic [ref=e19]: Ctrl K
+        - button "Mudar idioma" [ref=e20]:
+          - generic [ref=e21]: Português (Brasil)
+        - button "Tema" [ref=e22]
+        - link "Entrar" [ref=e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - navigation "breadcrumb" [ref=e26]:
+        - list [ref=e27]:
+          - listitem [ref=e28]:
+            - link "Ferramentas" [ref=e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=e30]
+          - listitem [ref=e33]:
+            - link "DDL para migration" [disabled] [ref=e34]
+      - generic [ref=e35]:
+        - heading "DDL para migration" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+  - contentinfo [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - paragraph [ref=e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=e46]:
+          - link "API" [ref=e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Idioma
+          - button "Mudar idioma" [ref=e56]:
+            - generic [ref=e57]: Português (Brasil)
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Newsletter
+        - paragraph [ref=e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - generic [ref=e63]: E-mail
+            - textbox "E-mail" [ref=e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=e65]
+  - region "Notifications alt+T":
+    - list

@@ -1,7 +1,7 @@
 # ROADMAP — Programa Futuro: tools e frentes de produto
 
-Versão: 1.2
-Data: 2026-11-25
+Versão: 1.3
+Data: 2026-11-28
 Fonte de verdade da seção "Futuro" da [SPEC](./SPEC.md) (ADR-179). Sem datas: ordem + porte.
 
 ## 1. Propósito e escopo
@@ -69,7 +69,7 @@ O porte nunca é o critério principal: uma tool barata que não atende demanda 
 | --- | --- | --- | --- | --- | --- | --- |
 | F1 | 1 | Conversores e diff | `data-format-converter`, `diff` | L | — | concluída em 2026-11-24 ([aceite](../acceptance/FUTURO-FASE-1.md)) |
 | F2 | 2 | CLI e ambiente | `cron-explainer`, `curl-to-code`, `env-example` | M | — | concluída em 2026-11-25 ([aceite](../acceptance/FUTURO-FASE-2.md)) |
-| F3 | 3 | Banco e schema | `ddl-to-migration`, `schema-mock-data`, `sql-explain` | L | — | planejada |
+| F3 | 3 | Banco e schema | `ddl-to-migration`, `schema-mock-data`, `sql-explain` | L | — | concluída em 2026-11-28 ([aceite](../acceptance/FUTURO-FASE-3.md)) |
 | F4 | 4 | Referência | `cheatsheets` | S | — | planejada |
 | F5 | 5 | Histórico compartilhável | extensão do `share-text` | M | grill + ADR de entrada | planejada |
 | F6 | 5 | API pública v2 | frente de produto (sem tool) | L | grill + ADR de entrada | planejada |
@@ -282,3 +282,4 @@ Perguntas que o roadmap deliberadamente **não** decide:
 | 1.0 | 2026-11-24 | criação do Programa Futuro (5 ondas, 7 fases, protocolo) | ADR-179 |
 | 1.1 | 2026-11-24 | F1 concluída: conversor de formatos e diff entregues, com o aceite registrado | ADR-180 |
 | 1.2 | 2026-11-25 | F2 concluída: explicador de cron, cURL para código e `.env` para exemplo, com o aceite registrado | ADR-181 |
+| 1.3 | 2026-11-28 | F3 concluída: DDL para migration, dados de exemplo e leitor de plano de execução, com o aceite registrado | ADR-182 |

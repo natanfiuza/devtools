@@ -1,0 +1,156 @@
+- generic:
+  - generic:
+    - generic:
+      - link [aria-hidden]:
+        - /url: "#conteudo"
+        - text: Ir para o conteúdo
+      - banner [aria-hidden]:
+        - generic:
+          - link:
+            - /url: /pt-br
+            - generic: devtools_
+            - generic: devtools
+          - navigation:
+            - link:
+              - /url: /pt-br
+              - text: Ferramentas
+            - link:
+              - /url: /pt-br/pricing
+              - text: Planos
+          - generic:
+            - button:
+              - generic: Buscar ferramentas
+              - generic: Ctrl K
+            - button:
+              - generic: Português (Brasil)
+            - button
+            - link:
+              - /url: /pt-br/login
+              - text: Entrar
+      - main:
+        - generic:
+          - navigation [aria-hidden]:
+            - list:
+              - listitem:
+                - link:
+                  - /url: /pt-br
+                  - text: Ferramentas
+              - listitem [aria-hidden]
+              - listitem:
+                - link [disabled]: Leitor de plano de execução
+          - generic [aria-hidden]:
+            - generic:
+              - heading [level=1]: Leitor de plano de execução
+            - paragraph: "Leia o EXPLAIN do MySQL, PostgreSQL, SQLite ou SQL Server: a árvore, os custos e os achados estruturais, com um relatório pronto para copiar."
+            - paragraph: "Cole ou abra o plano de execução do seu banco e veja a árvore de operações com tabela, índice, linhas e custo. Os achados apontam o que o plano mostra - varredura completa, ordenação, tabela temporária e materialização - sem inventar limiar, e o relatório sai pronto para copiar. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+          - generic:
+            - generic:
+              - generic [aria-hidden]:
+                - generic:
+                  - button: Exemplo
+                  - button: Abrir arquivo
+                  - button: Limpar
+                  - generic:
+                    - button: Copiar relatório
+              - generic:
+                - generic:
+                  - generic [aria-hidden]:
+                    - heading [level=2]: Seu plano
+                    - generic:
+                      - combobox [expanded]:
+                        - generic: MySQL
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic [aria-hidden]:
+                            - generic [aria-hidden]:
+                              - generic:
+                                - generic: "1"
+                                - generic: "2"
+                                - generic: "3"
+                                - generic: "4"
+                                - generic: "5"
+                                - generic: "6"
+                            - textbox:
+                              - generic: +----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+----------------------------------+
+                              - generic: "| id | select_type | table | partitions | type | possible_keys | key | key_len | ref | rows | filtered | Extra |"
+                              - generic: +----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+----------------------------------+
+                              - generic: "| 1 | SIMPLE | users | NULL | ALL | PRIMARY | NULL | NULL | NULL | 50 | 100.00 | NULL |"
+                              - generic: "| 1 | SIMPLE | orders | NULL | ref | idx_user | idx | 8 | u.id | 200 | 100.00 | Using where; Using filesort |"
+                              - generic: +----+-------------+--------+------------+------+---------------+------+---------+------+------+----------+----------------------------------+
+                      - button [aria-hidden]
+                - separator [aria-hidden]
+                - generic [aria-hidden]:
+                  - generic:
+                    - heading [level=2]: Leitura
+                  - generic:
+                    - generic:
+                      - paragraph: "Plano do MySQL em Texto: 2 nó(s), 2 achado(s)"
+                      - status:
+                        - paragraph: Achados (2)
+                        - list:
+                          - listitem: "Varredura completa: a consulta leu a tabela inteira. Tabela users. O índice PRIMARY existia e não foi usado."
+                          - listitem: "Ordenação: o banco precisou ordenar o resultado."
+                      - list:
+                        - listitem:
+                          - generic:
+                            - generic: SIMPLE
+                            - generic: users
+                            - generic: rows=50
+                          - paragraph: filtered=100.00
+                        - listitem:
+                          - generic:
+                            - generic: SIMPLE
+                            - generic: orders
+                            - generic: idx
+                            - generic: rows=200
+                          - paragraph: Using where
+                          - paragraph: Using filesort
+                          - paragraph: filtered=100.00
+              - generic [aria-hidden]:
+                - paragraph: "Nós: 2 · Achados: 2"
+      - contentinfo [aria-hidden]:
+        - generic:
+          - generic:
+            - paragraph: © 2026 devtools · Todos os direitos reservados.
+            - navigation:
+              - link:
+                - /url: /pt-br/api-docs
+                - text: API
+              - link:
+                - /url: /pt-br/docs/badgeforge
+                - text: Docs do BadgeForge
+              - link:
+                - /url: /pt-br/privacy
+                - text: Privacidade
+              - link:
+                - /url: /pt-br/terms
+                - text: Termos
+              - link:
+                - /url: /pt-br/donate
+                - text: Doar
+              - link:
+                - /url: /pt-br/contact
+                - text: Contato
+              - button: Cookies
+            - generic:
+              - generic: Idioma
+              - button:
+                - generic: Português (Brasil)
+          - generic:
+            - paragraph: Newsletter
+            - paragraph: Novidades das ferramentas, de vez em quando. Sem spam.
+            - generic:
+              - generic:
+                - generic: E-mail
+                - textbox:
+                  - /placeholder: voce@exemplo.com
+              - button: Inscrever
+      - region "Notifications alt+T":
+        - list
+  - listbox [ref=f2e136]:
+    - option "MySQL" [active] [selected] [ref=f2e137]
+    - option "PostgreSQL" [ref=f2e141]
+    - option "SQL Server" [ref=f2e144]
+    - option "SQLite" [ref=f2e147]

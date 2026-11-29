@@ -1,0 +1,177 @@
+- generic [ref=f1e3]:
+  - link "Ir para o conteúdo" [ref=f1e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=f1e5]:
+    - generic [ref=f1e6]:
+      - link "devtools devtools" [ref=f1e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=f1e8]: devtools_
+        - generic [ref=f1e9]: devtools
+      - navigation "Ferramentas" [ref=f1e10]:
+        - link "Ferramentas" [ref=f1e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=f1e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=f1e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=f1e14]:
+          - generic [ref=f1e18]: Buscar ferramentas
+          - generic [ref=f1e19]: Ctrl K
+        - button "Mudar idioma" [ref=f1e20]:
+          - generic [ref=f1e21]: Português (Brasil)
+        - button "Tema" [ref=f1e22]
+        - link "Entrar" [ref=f1e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=f1e24]:
+    - generic [ref=f1e25]:
+      - navigation "breadcrumb" [ref=f1e26]:
+        - list [ref=f1e27]:
+          - listitem [ref=f1e28]:
+            - link "Ferramentas" [ref=f1e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=f1e30]
+          - listitem [ref=f1e33]:
+            - link "Dados de demonstração" [disabled] [ref=f1e34]
+      - generic [ref=f1e35]:
+        - heading "Dados de demonstração" [level=1] [ref=f1e39]
+        - paragraph [ref=f1e40]: "Gere factories e um seeder do Laravel com dados determinísticos a partir do seu DDL: a mesma semente e o mesmo esquema dão sempre a mesma saída."
+        - paragraph [ref=f1e41]: "Cole ou abra um DDL, escolha a semente e quantas linhas por tabela, e receba uma Factory por tabela mais o DemoSeeder. Os valores seguem o tipo e o nome da coluna, a semente repete o mesmo dado e as chaves estrangeiras respeitam a ordem de inserção. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=f1e67]:
+        - generic [ref=f1e69]:
+          - button "Exemplo" [ref=f1e70]
+          - button "Abrir arquivo" [ref=f1e71]
+          - button "Limpar" [ref=f1e106]
+          - generic [ref=f1e72]:
+            - button "Copiar" [ref=f1e107]
+            - button "Baixar" [ref=f1e108]
+        - generic [ref=f1e73]:
+          - generic [ref=f1e74]:
+            - generic [ref=f1e75]:
+              - heading "Seu DDL" [level=2] [ref=f1e76]
+              - combobox "Dialeto" [ref=f1e78]:
+                - generic: MySQL
+            - generic [ref=f1e79]:
+              - generic [ref=f1e80]:
+                - generic [ref=f1e81]:
+                  - generic [ref=f1e82]: Semente
+                  - spinbutton "Semente" [ref=f1e83]: "42"
+                - generic [ref=f1e84]:
+                  - generic [ref=f1e85]: Linhas por tabela
+                  - spinbutton "Linhas por tabela" [ref=f1e86]: "10"
+              - generic [ref=f1e87]:
+                - generic [ref=f1e90]:
+                  - generic [ref=f1e92]:
+                    - generic [ref=f1e93]: "1"
+                    - generic [ref=f1e109]: "2"
+                    - generic [ref=f1e110]: "3"
+                    - generic [ref=f1e111]: "4"
+                    - generic [ref=f1e112]: "5"
+                    - generic [ref=f1e113]: "6"
+                    - generic [ref=f1e114]: "7"
+                    - generic [ref=f1e115]: "8"
+                    - generic [ref=f1e116]: "9"
+                    - generic [ref=f1e117]: "10"
+                    - generic [ref=f1e118]: "11"
+                    - generic [ref=f1e119]: "12"
+                    - generic [ref=f1e120]: "13"
+                    - generic [ref=f1e121]: "14"
+                    - generic [ref=f1e122]: "15"
+                    - generic [ref=f1e123]: "16"
+                    - generic [ref=f1e124]: "17"
+                    - generic [ref=f1e125]: "18"
+                    - generic [ref=f1e126]: "19"
+                    - generic [ref=f1e127]: "20"
+                    - generic [ref=f1e128]: "21"
+                    - generic [ref=f1e129]: "22"
+                    - generic [ref=f1e130]: "23"
+                    - generic [ref=f1e131]: "24"
+                    - generic [ref=f1e132]: "25"
+                    - generic [ref=f1e133]: "26"
+                    - generic [ref=f1e134]: "27"
+                    - generic [ref=f1e135]: "28"
+                    - generic [ref=f1e136]: "29"
+                    - generic [ref=f1e137]: "30"
+                    - generic [ref=f1e138]: "31"
+                    - generic [ref=f1e139]: "32"
+                    - generic [ref=f1e140]: "33"
+                    - generic [ref=f1e141]: "34"
+                    - generic [ref=f1e142]: "35"
+                  - textbox [ref=f1e96]:
+                    - generic [ref=f1e97]: "-- Loja de exemplo: clientes, pedidos e itens"
+                    - generic [ref=f1e143]: "CREATE TABLE `customers` ("
+                    - generic [ref=f1e144]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                    - generic [ref=f1e145]: "`name` VARCHAR(120) NOT NULL,"
+                    - generic [ref=f1e146]: "`email` VARCHAR(255) NOT NULL,"
+                    - generic [ref=f1e147]: "`created_at` TIMESTAMP NULL DEFAULT NULL,"
+                    - generic [ref=f1e148]: "`updated_at` TIMESTAMP NULL DEFAULT NULL,"
+                    - generic [ref=f1e149]: "PRIMARY KEY (`id`),"
+                    - generic [ref=f1e150]: "UNIQUE KEY `customers_email_unique` (`email`)"
+                    - generic [ref=f1e151]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                    - generic [ref=f1e153]: "CREATE TABLE `orders` ("
+                    - generic [ref=f1e154]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                    - generic [ref=f1e155]: "`customer_id` BIGINT UNSIGNED NOT NULL,"
+                    - generic [ref=f1e156]: "`status` ENUM('pending','paid','shipped') NOT NULL DEFAULT 'pending',"
+                    - generic [ref=f1e157]: "`total` DECIMAL(10,2) NOT NULL DEFAULT 0,"
+                    - generic [ref=f1e158]: "`placed_at` TIMESTAMP NULL DEFAULT NULL,"
+                    - generic [ref=f1e159]: "`created_at` TIMESTAMP NULL DEFAULT NULL,"
+                    - generic [ref=f1e160]: "`updated_at` TIMESTAMP NULL DEFAULT NULL,"
+                    - generic [ref=f1e161]: "PRIMARY KEY (`id`),"
+                    - generic [ref=f1e162]: "KEY `orders_customer_idx` (`customer_id`),"
+                    - generic [ref=f1e163]: "CONSTRAINT `orders_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE CASCADE"
+                    - generic [ref=f1e164]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                    - generic [ref=f1e166]: "CREATE TABLE `order_items` ("
+                    - generic [ref=f1e167]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                    - generic [ref=f1e168]: "`order_id` BIGINT UNSIGNED NOT NULL,"
+                    - generic [ref=f1e169]: "`sku` VARCHAR(40) NOT NULL,"
+                    - generic [ref=f1e170]: "`quantity` SMALLINT UNSIGNED NOT NULL DEFAULT 1,"
+                    - generic [ref=f1e171]: "`price` DECIMAL(10,2) NOT NULL,"
+                    - generic [ref=f1e172]: "PRIMARY KEY (`id`),"
+                    - generic [ref=f1e173]: "KEY `order_items_order_idx` (`order_id`),"
+                    - generic [ref=f1e174]: "CONSTRAINT `order_items_order_fk` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE"
+                    - generic [ref=f1e175]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                - button "Choose File" [ref=f1e98]
+          - separator "Redimensionar os painéis" [ref=f1e99]
+          - generic [ref=f1e101]:
+            - heading "Factories e seeder" [level=2] [ref=f1e103]
+            - generic [ref=f1e177]:
+              - tablist [ref=f1e178]:
+                - tab "CustomerFactory.php" [ref=f1e179]
+                - tab "OrderFactory.php" [ref=f1e180]
+                - tab "OrderItemFactory.php" [ref=f1e181]
+                - tab "DemoSeeder.php" [active] [selected] [ref=f1e182]
+              - generic [ref=f1e183]:
+                - paragraph [ref=f1e184]: DemoSeeder.php
+                - generic [ref=f1e185]: "<?php namespace Database\\Seeders; use Illuminate\\Database\\Seeder; use Illuminate\\Support\\Facades\\DB; class DemoSeeder extends Seeder { public function run(): void { DB::table('customers')->insert([ ['id' => 1, 'name' => 'Felipe Silva', 'email' => 'elena.silva794@example.com', 'created_at' => '2026-05-26 15:56:32', 'updated_at' => '2026-02-24 08:24:23'], ['id' => 2, 'name' => 'Carla Nunes', 'email' => 'ana.costa36@example.com', 'created_at' => '2026-05-31 08:21:10', 'updated_at' => '2026-01-18 00:35:21'], ['id' => 3, 'name' => 'Ana Costa', 'email' => 'gabriela.sousa238@example.com', 'created_at' => '2026-05-02 09:58:03', 'updated_at' => '2026-01-03 22:20:39'], ['id' => 4, 'name' => 'Gabriela Costa', 'email' => 'hugo.sousa649@example.com', 'created_at' => '2026-02-12 08:41:19', 'updated_at' => '2026-11-21 18:42:31'], ['id' => 5, 'name' => 'Hugo Lima', 'email' => 'carla.rocha551@example.com', 'created_at' => '2026-04-01 09:09:36', 'updated_at' => '2026-04-26 02:18:58'], ['id' => 6, 'name' => 'Bruno Costa', 'email' => 'gabriela.silva23@example.com', 'created_at' => '2026-10-01 11:43:50', 'updated_at' => '2026-11-11 08:24:14'], ['id' => 7, 'name' => 'Felipe Sousa', 'email' => 'elena.nunes120@example.com', 'created_at' => '2026-03-04 11:12:36', 'updated_at' => '2026-06-30 05:30:09'], ['id' => 8, 'name' => 'Hugo Lima', 'email' => 'hugo.nunes763@example.com', 'created_at' => '2026-09-04 13:16:07', 'updated_at' => '2026-02-15 02:42:40'], ['id' => 9, 'name' => 'Diego Lima', 'email' => 'gabriela.lima11@example.com', 'created_at' => '2026-04-07 11:23:06', 'updated_at' => '2026-09-21 23:29:26'], ['id' => 10, 'name' => 'Elena Alves', 'email' => 'felipe.dias615@example.com', 'created_at' => '2026-02-23 09:12:14', 'updated_at' => '2026-10-24 05:32:40'], ]); DB::table('orders')->insert([ ['id' => 1, 'status' => 'shipped', 'total' => 912.07, 'placed_at' => '2026-06-18 23:15:32', 'created_at' => '2026-07-15 01:35:57', 'updated_at' => '2026-11-17 09:02:49', 'customer_id' => 10], ['id' => 2, 'status' => 'pending', 'total' => 182.68, 'placed_at' => '2026-09-02 03:29:00', 'created_at' => '2026-04-03 10:56:31', 'updated_at' => '2026-03-18 15:02:17', 'customer_id' => 1], ['id' => 3, 'status' => 'shipped', 'total' => 387.48, 'placed_at' => '2026-05-07 02:51:47', 'created_at' => '2026-08-29 15:08:18', 'updated_at' => '2026-08-25 14:58:29', 'customer_id' => 8], ['id' => 4, 'status' => 'paid', 'total' => 434.88, 'placed_at' => '2026-09-12 23:20:31', 'created_at' => '2026-08-22 10:36:37', 'updated_at' => '2026-11-24 05:21:31', 'customer_id' => 4], ['id' => 5, 'status' => 'shipped', 'total' => 722.51, 'placed_at' => '2026-05-02 05:52:57', 'created_at' => '2026-09-04 23:21:34', 'updated_at' => '2026-10-03 10:04:29', 'customer_id' => 5], ['id' => 6, 'status' => 'shipped', 'total' => 659.91, 'placed_at' => '2026-11-26 14:57:54', 'created_at' => '2026-09-25 05:58:10', 'updated_at' => '2026-10-19 15:13:25', 'customer_id' => 6], ['id' => 7, 'status' => 'pending', 'total' => 641.24, 'placed_at' => '2026-11-15 11:09:19', 'created_at' => '2026-07-30 10:20:40', 'updated_at' => '2026-11-19 08:35:40', 'customer_id' => 5], ['id' => 8, 'status' => 'shipped', 'total' => 676.85, 'placed_at' => '2026-06-18 14:42:42', 'created_at' => '2026-03-04 09:35:37', 'updated_at' => '2026-01-02 11:57:32', 'customer_id' => 4], ['id' => 9, 'status' => 'shipped', 'total' => 987.74, 'placed_at' => '2026-03-01 10:50:38', 'created_at' => '2026-07-28 23:44:09', 'updated_at' => '2026-06-27 21:34:40', 'customer_id' => 9], ['id' => 10, 'status' => 'shipped', 'total' => 575.63, 'placed_at' => '2026-07-08 13:18:58', 'created_at' => '2026-10-08 18:25:05', 'updated_at' => '2026-03-24 04:56:29', 'customer_id' => 2], ]); DB::table('order_items')->insert([ ['id' => 1, 'sku' => 'lumen kestrel', 'quantity' => 831, 'price' => 593.75, 'order_id' => 6], ['id' => 2, 'sku' => 'granite ember', 'quantity' => 126, 'price' => 840.39, 'order_id' => 3], ['id' => 3, 'sku' => 'indigo granite', 'quantity' => 90, 'price' => 81.97, 'order_id' => 8], ['id' => 4, 'sku' => 'silver indigo', 'quantity' => 946, 'price' => 727.83, 'order_id' => 6], ['id' => 5, 'sku' => 'harbor juniper', 'quantity' => 546, 'price' => 792, 'order_id' => 10], ['id' => 6, 'sku' => 'delta orbit', 'quantity' => 139, 'price' => 333.9, 'order_id' => 5], ['id' => 7, 'sku' => 'forest quartz', 'quantity' => 558, 'price' => 176.71, 'order_id' => 3], ['id' => 8, 'sku' => 'indigo harbor', 'quantity' => 243, 'price' => 718.41, 'order_id' => 3], ['id' => 9, 'sku' => 'silver alpha', 'quantity' => 991, 'price' => 209.61, 'order_id' => 5], ['id' => 10, 'sku' => 'cedar indigo', 'quantity' => 594, 'price' => 565.35, 'order_id' => 3], ]); } }"
+        - paragraph [ref=f1e187]: "Tabelas: 3 · Colunas: 17 · Linhas: 30"
+  - contentinfo [ref=f1e42]:
+    - generic [ref=f1e43]:
+      - generic [ref=f1e44]:
+        - paragraph [ref=f1e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=f1e46]:
+          - link "API" [ref=f1e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=f1e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=f1e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=f1e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=f1e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=f1e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=f1e53]
+        - generic [ref=f1e54]:
+          - generic [ref=f1e55]: Idioma
+          - button "Mudar idioma" [ref=f1e56]:
+            - generic [ref=f1e57]: Português (Brasil)
+      - generic [ref=f1e58]:
+        - paragraph [ref=f1e59]: Newsletter
+        - paragraph [ref=f1e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=f1e61]:
+          - generic [ref=f1e62]:
+            - generic [ref=f1e63]: E-mail
+            - textbox "E-mail" [ref=f1e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=f1e65]
+  - region "Notifications alt+T":
+    - list

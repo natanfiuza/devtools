@@ -1818,4 +1818,185 @@ return [
             'summary' => 'Retirées : {masked} · Invalides : {invalid}',
         ],
     ],
+
+    'ddl-to-migration' => [
+        'name' => 'DDL vers migration',
+        'description' => 'Transformez CREATE TABLE, CREATE INDEX et ALTER TABLE en migrations Laravel, une par table, avec colonnes, clés et index dans l\'idiome du framework.',
+        'keywords' => 'ddl, sql, migration, laravel, schéma, base de données, create table',
+        'intro' => 'Collez ou ouvrez un DDL et obtenez une migration par table, avec id, timestamps, clés étrangères et index dans l\'idiome de Laravel. MySQL, PostgreSQL, SQL Server et SQLite ont chacun leur lecteur ; tout ce que le DDL contient et que la migration ne couvre pas apparaît en avertissement, jamais en silence. Tout s\'exécute dans votre navigateur : rien de ce que vous collez ici n\'est envoyé au serveur.',
+
+        'panes' => [
+            'input' => 'Votre DDL',
+            'output' => 'Migrations',
+        ],
+
+        'dialect' => 'Dialecte',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'Fichier SQL',
+        'states' => [
+            'no_tables' => 'Le DDL n\'a pas de CREATE TABLE : il n\'y a pas de migration à générer.',
+        ],
+
+        'warnings_title' => 'Avertissements ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Instruction non prise en charge : {detail}',
+            'unsupported-construct' => 'Construction non prise en charge dans {table} : {detail}',
+            'schema-prefix-stripped' => 'Préfixe de schéma retiré de {table} : {detail}',
+            'unknown-table' => 'La table {table} est référencée en dehors du DDL ({detail}).',
+            'duplicate-table' => 'Table répétée dans le DDL : {table} (la seconde a été ignorée).',
+            'fk-missing-table' => 'La clé étrangère de {table} ({column}) pointe vers {detail}, absent du DDL.',
+            'type-unsupported' => 'Le type « {detail} » de {table}.{column} n\'est pas pris en charge : la colonne a été commentée.',
+            'default-expression-skipped' => 'Le DEFAULT de {table}.{column} est une expression et a été omis : {detail}',
+            'fk-external' => 'La clé étrangère de {table} ({column}) pointe vers {detail}, en dehors du DDL.',
+            'fk-unmapped' => 'La clé étrangère de {table} ({column}) ne suit pas la convention {detail} : la factory a utilisé la valeur 1.',
+            'fk-cycle' => 'Cycle de clés étrangères : {detail}',
+            'singular-uncertain' => 'Le singulier de {table} n\'est pas fiable : le nom du modèle est devenu « {detail} ».',
+        ],
+
+        'errors' => [
+            'empty' => 'Le DDL est vide.',
+            'unterminated-string' => 'Chaîne de caractères non terminée.',
+            'unterminated-comment' => 'Commentaire non terminé.',
+            'unterminated-identifier' => 'Identifiant non terminé.',
+            'unreadable-table' => 'Je n\'ai pas pu lire le CREATE TABLE de {table}.',
+        ],
+        'error_at' => 'Ligne {line}, colonne {column} : {message}',
+
+        'stats' => [
+            'tables' => 'Tables : {count}',
+            'columns' => 'Colonnes : {count}',
+            'warnings' => 'Avertissements : {count}',
+        ],
+    ],
+
+    'schema-mock-data' => [
+        'name' => 'Données d\'exemple',
+        'description' => 'Générez des factories et un seeder Laravel avec des données déterministes à partir de votre DDL : la même graine et le même schéma donnent toujours la même sortie.',
+        'keywords' => 'mock, fake, factory, seeder, graine, données, laravel, schéma',
+        'intro' => 'Collez ou ouvrez un DDL, choisissez la graine et le nombre de lignes par table, et obtenez une Factory par table plus le DemoSeeder. Les valeurs suivent le type et le nom de la colonne, la graine répète les mêmes données et les clés étrangères respectent l\'ordre d\'insertion. Tout s\'exécute dans votre navigateur : rien de ce que vous collez ici n\'est envoyé au serveur.',
+
+        'panes' => [
+            'input' => 'Votre DDL',
+            'output' => 'Factories et seeder',
+        ],
+
+        'dialect' => 'Dialecte',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+
+        'file_types' => 'Fichier SQL',
+
+        'controls' => [
+            'seed' => 'Graine',
+            'rows' => 'Lignes par table',
+            'seed_error' => 'La graine doit être un entier de {min} à {max}.',
+            'rows_error' => 'Les lignes doivent être un entier de {min} à {max}.',
+        ],
+
+        'states' => [
+            'no_tables' => 'Le DDL n\'a pas de CREATE TABLE : il n\'y a pas de données à générer.',
+        ],
+
+        'warnings_title' => 'Avertissements ({count})',
+        'warnings' => [
+            'unsupported-statement' => 'Instruction non prise en charge : {detail}',
+            'unsupported-construct' => 'Construction non prise en charge dans {table} : {detail}',
+            'schema-prefix-stripped' => 'Préfixe de schéma retiré de {table} : {detail}',
+            'unknown-table' => 'La table {table} est référencée en dehors du DDL ({detail}).',
+            'duplicate-table' => 'Table répétée dans le DDL : {table} (la seconde a été ignorée).',
+            'fk-missing-table' => 'La clé étrangère de {table} ({column}) pointe vers {detail}, absent du DDL.',
+            'type-unsupported' => 'Le type « {detail} » de {table}.{column} n\'est pas pris en charge : la colonne a été exclue du mock.',
+            'default-expression-skipped' => 'Le DEFAULT de {table}.{column} est une expression et a été omis : {detail}',
+            'fk-external' => 'La clé étrangère de {table} ({column}) pointe vers {detail}, en dehors du DDL.',
+            'fk-unmapped' => 'La clé étrangère de {table} ({column}) ne suit pas la convention {detail} : la factory a utilisé la valeur 1.',
+            'fk-cycle' => 'Cycle de clés étrangères : {detail}',
+            'singular-uncertain' => 'Le singulier de {table} n\'est pas fiable : le nom du modèle est devenu « {detail} ».',
+        ],
+
+        'errors' => [
+            'empty' => 'Le DDL est vide.',
+            'unterminated-string' => 'Chaîne de caractères non terminée.',
+            'unterminated-comment' => 'Commentaire non terminé.',
+            'unterminated-identifier' => 'Identifiant non terminé.',
+            'unreadable-table' => 'Je n\'ai pas pu lire le CREATE TABLE de {table}.',
+        ],
+        'error_at' => 'Ligne {line}, colonne {column} : {message}',
+
+        'stats' => [
+            'tables' => 'Tables : {count}',
+            'columns' => 'Colonnes : {count}',
+            'rows' => 'Lignes : {count}',
+            'warnings' => 'Avertissements : {count}',
+        ],
+    ],
+
+    'sql-explain' => [
+        'name' => 'Lecteur de plan d\'exécution',
+        'description' => 'Lisez l\'EXPLAIN de MySQL, PostgreSQL, SQLite ou SQL Server : l\'arbre, les coûts et les constats structurels, avec un rapport prêt à copier.',
+        'keywords' => 'explain, plan d\'exécution, requête, performance, mysql, postgres, sqlite, sql server',
+        'intro' => 'Collez ou ouvrez le plan d\'exécution de votre base de données et voyez l\'arbre des opérations avec table, index, lignes et coût. Les constats signalent ce que le plan montre — parcours complet, tri, table temporaire et matérialisation — sans inventer de seuil, et le rapport sort prêt à copier. Tout s\'exécute dans votre navigateur : rien de ce que vous collez ici n\'est envoyé au serveur.',
+
+        'panes' => [
+            'input' => 'Votre plan',
+            'output' => 'Lecture',
+        ],
+
+        'dialect' => 'Dialecte',
+        'dialects' => [
+            'mysql' => 'MySQL',
+            'pgsql' => 'PostgreSQL',
+            'sqlsrv' => 'SQL Server',
+            'sqlite' => 'SQLite',
+        ],
+        'formats' => [
+            'text' => 'Texte',
+            'json' => 'JSON',
+            'xml' => 'XML',
+        ],
+
+        'file_types' => 'Plan (.txt, .json, .xml)',
+        'actions' => [
+            'copy_report' => 'Copier le rapport',
+        ],
+
+        'summary' => 'Plan de {dialect} en {format} : {nodes} nœud(s), {findings} constat(s)',
+
+        'findings_title' => 'Constats ({count})',
+        'findings' => [
+            'full-scan' => 'Parcours complet : la requête a lu toute la table.',
+            'target' => 'Table {target}.',
+            'available' => 'L\'index {available} existait et n\'a pas été utilisé.',
+            'sort' => 'Tri : la base a dû ordonner le résultat.',
+            'temporary' => 'Table temporaire : la base a stocké un résultat intermédiaire.',
+            'materialization' => 'Sous-requête matérialisée : le résultat intermédiaire a été stocké.',
+            'plan-warning' => 'Avertissement du plan lui-même.',
+            'detail' => 'Détail : {detail}',
+            'none' => 'Aucun constat structurel dans le plan.',
+        ],
+
+        'errors' => [
+            'unrecognized-plan' => 'Je n\'ai pas reconnu un plan {dialect}. Vérifiez le dialecte et le format (texte, JSON ou XML).',
+        ],
+
+        'stats' => [
+            'nodes' => 'Nœuds : {count}',
+            'findings' => 'Constats : {count}',
+        ],
+
+        'report' => [
+            'title' => 'Plan d\'exécution de {dialect} ({format})',
+            'nodes' => 'Nœuds',
+            'findings' => 'Constats',
+        ],
+    ],
 ];

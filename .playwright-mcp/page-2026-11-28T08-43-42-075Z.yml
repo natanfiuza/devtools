@@ -1,0 +1,168 @@
+- generic [ref=e3]:
+  - link "Ir para o conteúdo" [ref=e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "devtools devtools" [ref=e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=e8]: devtools_
+        - generic [ref=e9]: devtools
+      - navigation "Ferramentas" [ref=e10]:
+        - link "Ferramentas" [ref=e11] [cursor=pointer]:
+          - /url: /pt-br
+        - link "Planos" [ref=e12] [cursor=pointer]:
+          - /url: /pt-br/pricing
+      - generic [ref=e13]:
+        - button "Buscar ferramentas Ctrl K" [ref=e14]:
+          - generic [ref=e18]: Buscar ferramentas
+          - generic [ref=e19]: Ctrl K
+        - button "Mudar idioma" [ref=e20]:
+          - generic [ref=e21]: Português (Brasil)
+        - button "Tema" [ref=e22]
+        - link "Entrar" [ref=e23] [cursor=pointer]:
+          - /url: /pt-br/login
+  - main [ref=e24]:
+    - generic [ref=e25]:
+      - navigation "breadcrumb" [ref=e26]:
+        - list [ref=e27]:
+          - listitem [ref=e28]:
+            - link "Ferramentas" [ref=e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=e30]
+          - listitem [ref=e33]:
+            - link "DDL para migration" [disabled] [ref=e34]
+      - generic [ref=e35]:
+        - heading "DDL para migration" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=e67]:
+        - generic [ref=e69]:
+          - button "Exemplo" [ref=e70]
+          - button "Abrir arquivo" [ref=e71]
+          - button "Limpar" [ref=e99]
+          - generic [ref=e72]:
+            - button "Copiar" [ref=e100]
+            - button "Baixar" [ref=e101]
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - generic [ref=e75]:
+              - heading "Seu DDL" [level=2] [ref=e76]
+              - combobox "Dialeto" [ref=e78]:
+                - generic: MySQL
+            - generic [ref=e80]:
+              - generic [ref=e83]:
+                - generic [ref=e85]:
+                  - generic [ref=e86]: "1"
+                  - generic [ref=e102]: "2"
+                  - generic [ref=e103]: "3"
+                  - generic [ref=e104]: "4"
+                  - generic [ref=e105]: "5"
+                  - generic [ref=e106]: "6"
+                  - generic [ref=e107]: "7"
+                  - generic [ref=e108]: "8"
+                  - generic [ref=e109]: "9"
+                  - generic [ref=e110]: "10"
+                  - generic [ref=e111]: "11"
+                  - generic [ref=e112]: "12"
+                  - generic [ref=e113]: "13"
+                  - generic [ref=e114]: "14"
+                  - generic [ref=e115]: "15"
+                  - generic [ref=e116]: "16"
+                  - generic [ref=e117]: "17"
+                  - generic [ref=e118]: "18"
+                  - generic [ref=e119]: "19"
+                  - generic [ref=e120]: "20"
+                  - generic [ref=e121]: "21"
+                  - generic [ref=e122]: "22"
+                  - generic [ref=e123]: "23"
+                  - generic [ref=e124]: "24"
+                  - generic [ref=e125]: "25"
+                  - generic [ref=e126]: "26"
+                  - generic [ref=e127]: "27"
+                  - generic [ref=e128]: "28"
+                  - generic [ref=e129]: "29"
+                  - generic [ref=e130]: "30"
+                  - generic [ref=e131]: "31"
+                  - generic [ref=e132]: "32"
+                  - generic [ref=e133]: "33"
+                  - generic [ref=e134]: "34"
+                  - generic [ref=e135]: "35"
+                - textbox [active] [ref=e89]:
+                  - generic [ref=e90]: "-- Loja de exemplo: clientes, pedidos e itens"
+                  - generic [ref=e136]: "CREATE TABLE `customers` ("
+                  - generic [ref=e137]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                  - generic [ref=e138]: "`name` VARCHAR(120) NOT NULL,"
+                  - generic [ref=e139]: "`email` VARCHAR(255) NOT NULL,"
+                  - generic [ref=e140]: "`created_at` TIMESTAMP NULL DEFAULT NULL,"
+                  - generic [ref=e141]: "`updated_at` TIMESTAMP NULL DEFAULT NULL,"
+                  - generic [ref=e142]: "PRIMARY KEY (`id`),"
+                  - generic [ref=e143]: "UNIQUE KEY `customers_email_unique` (`email`)"
+                  - generic [ref=e144]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                  - generic [ref=e146]: "CREATE TABLE `orders` ("
+                  - generic [ref=e147]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                  - generic [ref=e148]: "`customer_id` BIGINT UNSIGNED NOT NULL,"
+                  - generic [ref=e149]: "`status` ENUM('pending','paid','shipped') NOT NULL DEFAULT 'pending',"
+                  - generic [ref=e150]: "`total` DECIMAL(10,2) NOT NULL DEFAULT 0,"
+                  - generic [ref=e151]: "`placed_at` TIMESTAMP NULL DEFAULT NULL,"
+                  - generic [ref=e152]: "`created_at` TIMESTAMP NULL DEFAULT NULL,"
+                  - generic [ref=e153]: "`updated_at` TIMESTAMP NULL DEFAULT NULL,"
+                  - generic [ref=e154]: "PRIMARY KEY (`id`),"
+                  - generic [ref=e155]: "KEY `orders_customer_idx` (`customer_id`),"
+                  - generic [ref=e156]: "CONSTRAINT `orders_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE CASCADE"
+                  - generic [ref=e157]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+                  - generic [ref=e159]: "CREATE TABLE `order_items` ("
+                  - generic [ref=e160]: "`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,"
+                  - generic [ref=e161]: "`order_id` BIGINT UNSIGNED NOT NULL,"
+                  - generic [ref=e162]: "`sku` VARCHAR(40) NOT NULL,"
+                  - generic [ref=e163]: "`quantity` SMALLINT UNSIGNED NOT NULL DEFAULT 1,"
+                  - generic [ref=e164]: "`price` DECIMAL(10,2) NOT NULL,"
+                  - generic [ref=e165]: "PRIMARY KEY (`id`),"
+                  - generic [ref=e166]: "KEY `order_items_order_idx` (`order_id`),"
+                  - generic [ref=e167]: "CONSTRAINT `order_items_order_fk` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE"
+                  - generic [ref=e168]: ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+              - button "Choose File" [ref=e91]
+          - separator "Redimensionar os painéis" [ref=e92]
+          - generic [ref=e94]:
+            - heading "Migrations" [level=2] [ref=e96]
+            - generic [ref=e170]:
+              - tablist [ref=e171]:
+                - tab "customers" [ref=e172]
+                - tab "orders" [selected] [ref=e173]
+                - tab "order_items" [ref=e174]
+              - generic [ref=e175]:
+                - paragraph [ref=e176]: 2026_11_28_054323_create_orders_table.php
+                - generic [ref=e177]: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('orders', function (Blueprint $table): void { $table->id(); $table->foreignId('customer_id')->constrained()->cascadeOnDelete(); $table->enum('status', ['pending', 'paid', 'shipped'])->default('pending'); $table->decimal('total', 10, 2)->default(0); $table->timestamp('placed_at')->nullable(); $table->timestamps(); $table->index(['customer_id'], 'orders_customer_idx'); }); } public function down(): void { Schema::dropIfExists('orders'); } };"
+        - paragraph [ref=e179]: "Tabelas: 3 · Colunas: 17"
+  - contentinfo [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]:
+        - paragraph [ref=e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=e46]:
+          - link "API" [ref=e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]: Idioma
+          - button "Mudar idioma" [ref=e56]:
+            - generic [ref=e57]: Português (Brasil)
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Newsletter
+        - paragraph [ref=e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - generic [ref=e63]: E-mail
+            - textbox "E-mail" [ref=e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=e65]
+  - region "Notifications alt+T":
+    - list

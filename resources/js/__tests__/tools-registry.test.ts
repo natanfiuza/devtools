@@ -41,6 +41,9 @@ const MVP = [
     'cron-explainer',
     'curl-to-code',
     'env-example',
+    'ddl-to-migration',
+    'schema-mock-data',
+    'sql-explain',
 ];
 
 /** Tool registrada por indice, com guarda: `noUncheckedIndexedAccess` esta ligado. */

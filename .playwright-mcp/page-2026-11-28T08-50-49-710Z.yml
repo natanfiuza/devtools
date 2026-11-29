@@ -1,0 +1,70 @@
+- generic [ref=f4e3]:
+  - link "Aller au contenu" [ref=f4e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=f4e5]:
+    - generic [ref=f4e6]:
+      - link "devtools devtools" [ref=f4e7] [cursor=pointer]:
+        - /url: /fr
+        - generic [ref=f4e8]: devtools_
+        - generic [ref=f4e9]: devtools
+      - navigation "Outils" [ref=f4e10]:
+        - link "Outils" [ref=f4e11] [cursor=pointer]:
+          - /url: /fr
+        - link "Tarifs" [ref=f4e12] [cursor=pointer]:
+          - /url: /fr/pricing
+      - generic [ref=f4e13]:
+        - button "Rechercher des outils Ctrl K" [ref=f4e14]:
+          - generic [ref=f4e18]: Rechercher des outils
+          - generic [ref=f4e19]: Ctrl K
+        - button "Changer de langue" [ref=f4e20]:
+          - generic [ref=f4e21]: Français
+        - button "Thème" [ref=f4e22]
+        - link "Se connecter" [ref=f4e23] [cursor=pointer]:
+          - /url: /fr/login
+  - main [ref=f4e24]:
+    - generic [ref=f4e25]:
+      - navigation "breadcrumb" [ref=f4e26]:
+        - list [ref=f4e27]:
+          - listitem [ref=f4e28]:
+            - link "Outils" [ref=f4e29] [cursor=pointer]:
+              - /url: /fr
+          - listitem [aria-hidden] [ref=f4e30]
+          - listitem [ref=f4e33]:
+            - link "Données d'exemple" [disabled] [ref=f4e34]
+      - generic [ref=f4e35]:
+        - heading "Données d'exemple" [level=1] [ref=f4e39]
+        - paragraph [ref=f4e40]: "Générez des factories et un seeder Laravel avec des données déterministes à partir de votre DDL : la même graine et le même schéma donnent toujours la même sortie."
+        - paragraph [ref=f4e41]: "Collez ou ouvrez un DDL, choisissez la graine et le nombre de lignes par table, et obtenez une Factory par table plus le DemoSeeder. Les valeurs suivent le type et le nom de la colonne, la graine répète les mêmes données et les clés étrangères respectent l'ordre d'insertion. Tout s'exécute dans votre navigateur : rien de ce que vous collez ici n'est envoyé au serveur."
+  - contentinfo [ref=f4e42]:
+    - generic [ref=f4e43]:
+      - generic [ref=f4e44]:
+        - paragraph [ref=f4e45]: © 2026 devtools · Tous droits réservés.
+        - navigation "Langue" [ref=f4e46]:
+          - link "API" [ref=f4e47] [cursor=pointer]:
+            - /url: /fr/api-docs
+          - link "Docs BadgeForge" [ref=f4e48] [cursor=pointer]:
+            - /url: /fr/docs/badgeforge
+          - link "Confidentialité" [ref=f4e49] [cursor=pointer]:
+            - /url: /fr/privacy
+          - link "Conditions" [ref=f4e50] [cursor=pointer]:
+            - /url: /fr/terms
+          - link "Faire un don" [ref=f4e51] [cursor=pointer]:
+            - /url: /fr/donate
+          - link "Contact" [ref=f4e52] [cursor=pointer]:
+            - /url: /fr/contact
+          - button "Cookies" [ref=f4e53]
+        - generic [ref=f4e54]:
+          - generic [ref=f4e55]: Langue
+          - button "Changer de langue" [ref=f4e56]:
+            - generic [ref=f4e57]: Français
+      - generic [ref=f4e58]:
+        - paragraph [ref=f4e59]: Newsletter
+        - paragraph [ref=f4e60]: Les nouveautés des outils, de temps en temps. Pas de spam.
+        - generic [ref=f4e61]:
+          - generic [ref=f4e62]:
+            - generic [ref=f4e63]: E-mail
+            - textbox "E-mail" [ref=f4e64]:
+              - /placeholder: vous@exemple.com
+          - button "S’abonner" [ref=f4e65]
+  - region "Notifications alt+T":
+    - list

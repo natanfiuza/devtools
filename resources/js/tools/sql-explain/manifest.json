@@ -1,0 +1,17 @@
+{
+    "slug": "sql-explain",
+    "status": "available",
+    "category": "sql",
+    "icon": "gauge",
+    "order": 200,
+    "keywords": [
+        "explain",
+        "query plan",
+        "performance",
+        "mysql",
+        "postgres",
+        "sqlite",
+        "sql server",
+        "sql"
+    ]
+}

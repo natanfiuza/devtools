@@ -372,7 +372,7 @@ describe('grid de ferramentas', () => {
         expect(todas.attributes('aria-pressed')).toBe('true');
         expect(wrapper.findAll('[data-test^="tool-chip-"]')).toHaveLength(9);
 
-        // SQL tem duas tools no catalogo.
+        // SQL tem cinco tools no catalogo.
         const sql = wrapper.get('[data-test="tool-chip-sql"]');
         expect(sql.text()).toContain('CAT_SQL');
         expect(sql.attributes('aria-pressed')).toBe('false');
@@ -385,10 +385,16 @@ describe('filtro por categoria', () => {
 
         await wrapper.get('[data-test="tool-chip-sql"]').trigger('click');
 
-        expect(cartoes(wrapper)).toHaveLength(2);
+        expect(cartoes(wrapper)).toHaveLength(5);
         expect(
             cartoes(wrapper).map((card) => card.attributes('data-test')),
-        ).toEqual(['tool-card-ai-sql-builder', 'tool-card-sql-formatter']);
+        ).toEqual([
+            'tool-card-ai-sql-builder',
+            'tool-card-sql-formatter',
+            'tool-card-ddl-to-migration',
+            'tool-card-schema-mock-data',
+            'tool-card-sql-explain',
+        ]);
         expect(
             wrapper
                 .get('[data-test="tool-chip-sql"]')

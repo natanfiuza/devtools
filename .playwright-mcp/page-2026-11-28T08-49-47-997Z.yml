@@ -1,0 +1,80 @@
+- generic [ref=f3e3]:
+  - link "Ir para o conteúdo" [ref=f3e4] [cursor=pointer]:
+    - /url: "#conteudo"
+  - banner [ref=f3e5]:
+    - generic [ref=f3e6]:
+      - link "devtools devtools" [ref=f3e7] [cursor=pointer]:
+        - /url: /pt-br
+        - generic [ref=f3e8]: devtools_
+        - generic [ref=f3e9]: devtools
+      - generic [ref=f3e13]:
+        - button "Buscar ferramentas" [ref=f3e66]
+        - button "Mudar idioma" [ref=f3e20]
+        - button "Tema" [ref=f3e22]
+        - button "Abrir menu" [ref=f3e67]
+  - main [ref=f3e24]:
+    - generic [ref=f3e25]:
+      - navigation "breadcrumb" [ref=f3e26]:
+        - list [ref=f3e27]:
+          - listitem [ref=f3e28]:
+            - link "Ferramentas" [ref=f3e29] [cursor=pointer]:
+              - /url: /pt-br
+          - listitem [aria-hidden] [ref=f3e30]
+          - listitem [ref=f3e33]:
+            - link "DDL para migration" [disabled] [ref=f3e34]
+      - generic [ref=f3e35]:
+        - heading "DDL para migration" [level=1] [ref=f3e39]
+        - paragraph [ref=f3e40]: Converta CREATE TABLE, CREATE INDEX e ALTER TABLE em migrations do Laravel, uma por tabela, com colunas, chaves e índices no idioma do framework.
+        - paragraph [ref=f3e41]: "Cole ou abra um DDL e receba uma migration por tabela, com id, timestamps, chaves estrangeiras e índices no idioma do Laravel. MySQL, PostgreSQL, SQL Server e SQLite têm leitores próprios; o que o DDL traz e a migration não cobre aparece como aviso, e não como silêncio. Tudo roda no seu navegador: nada do que você cola aqui é enviado para o servidor."
+      - generic [ref=f3e69]:
+        - generic [ref=f3e71]:
+          - button "Exemplo" [ref=f3e72]
+          - button "Abrir arquivo" [ref=f3e73]
+          - button "Limpar" [ref=f3e74]
+          - generic [ref=f3e75]:
+            - button "Copiar" [ref=f3e76]
+            - button "Baixar" [ref=f3e77]
+        - generic [ref=f3e78]:
+          - tablist [ref=f3e79]:
+            - tab "Seu DDL" [ref=f3e80]
+            - tab "Migrations" [active] [selected] [ref=f3e81]
+          - tabpanel "Migrations" [ref=f3e100]:
+            - generic [ref=f3e103]:
+              - tablist [ref=f3e104]:
+                - tab "audit" [selected] [ref=f3e105]
+              - generic [ref=f3e106]:
+                - paragraph [ref=f3e107]: 2026_11_28_054932_create_audit_table.php
+                - generic [ref=f3e108]: "<?php use Illuminate\\Database\\Migrations\\Migration; use Illuminate\\Database\\Schema\\Blueprint; use Illuminate\\Support\\Facades\\Schema; return new class extends Migration { public function up(): void { Schema::create('audit', function (Blueprint $table): void { $table->id(); $table->string('note', 200)->nullable(); }); } public function down(): void { Schema::dropIfExists('audit'); } };"
+        - paragraph [ref=f3e99]: "Tabelas: 1 · Colunas: 2"
+  - contentinfo [ref=f3e42]:
+    - generic [ref=f3e43]:
+      - generic [ref=f3e44]:
+        - paragraph [ref=f3e45]: © 2026 devtools · Todos os direitos reservados.
+        - navigation "Idioma" [ref=f3e46]:
+          - link "API" [ref=f3e47] [cursor=pointer]:
+            - /url: /pt-br/api-docs
+          - link "Docs do BadgeForge" [ref=f3e48] [cursor=pointer]:
+            - /url: /pt-br/docs/badgeforge
+          - link "Privacidade" [ref=f3e49] [cursor=pointer]:
+            - /url: /pt-br/privacy
+          - link "Termos" [ref=f3e50] [cursor=pointer]:
+            - /url: /pt-br/terms
+          - link "Doar" [ref=f3e51] [cursor=pointer]:
+            - /url: /pt-br/donate
+          - link "Contato" [ref=f3e52] [cursor=pointer]:
+            - /url: /pt-br/contact
+          - button "Cookies" [ref=f3e53]
+        - generic [ref=f3e54]:
+          - generic [ref=f3e55]: Idioma
+          - button "Mudar idioma" [ref=f3e56]
+      - generic [ref=f3e58]:
+        - paragraph [ref=f3e59]: Newsletter
+        - paragraph [ref=f3e60]: Novidades das ferramentas, de vez em quando. Sem spam.
+        - generic [ref=f3e61]:
+          - generic [ref=f3e62]:
+            - generic [ref=f3e63]: E-mail
+            - textbox "E-mail" [ref=f3e64]:
+              - /placeholder: voce@exemplo.com
+          - button "Inscrever" [ref=f3e65]
+  - region "Notifications alt+T":
+    - list

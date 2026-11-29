@@ -34,6 +34,9 @@ function mvpToolSlugs(): array
         'cron-explainer',
         'curl-to-code',
         'env-example',
+        'ddl-to-migration',
+        'schema-mock-data',
+        'sql-explain',
     ];
 }
 
@@ -116,6 +119,9 @@ it('lista para o sitemap apenas as tools que funcionam', function () {
         'cron-explainer',
         'curl-to-code',
         'env-example',
+        'ddl-to-migration',
+        'schema-mock-data',
+        'sql-explain',
     ]);
 });
 
