@@ -1,0 +1,17 @@
+{
+    "slug": "cheatsheets",
+    "status": "available",
+    "category": "reference",
+    "icon": "book-open",
+    "order": 210,
+    "keywords": [
+        "cheatsheet",
+        "reference",
+        "git",
+        "sql",
+        "http",
+        "shell",
+        "docker",
+        "commands"
+    ]
+}

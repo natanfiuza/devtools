@@ -13,6 +13,7 @@ export const categories: ToolCategory[] = [
     { id: 'security', icon: 'shield-check' },
     { id: 'time', icon: 'clock' },
     { id: 'text', icon: 'type' },
+    { id: 'reference', icon: 'book-open' },
     { id: 'badges', icon: 'image' },
     { id: 'colors', icon: 'palette' },
 ];

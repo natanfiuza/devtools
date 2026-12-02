@@ -1,6 +1,7 @@
 import {
     ArrowLeftRight,
     Binary,
+    BookOpen,
     Braces,
     CalendarClock,
     Clock,
@@ -37,6 +38,7 @@ import type { Component } from 'vue';
 const icons: Record<string, Component> = {
     'arrow-left-right': ArrowLeftRight,
     binary: Binary,
+    'book-open': BookOpen,
     braces: Braces,
     'calendar-clock': CalendarClock,
     clock: Clock,

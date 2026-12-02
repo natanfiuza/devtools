@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\Cheatsheets\CheatsheetCatalog;
 use App\Support\Locales;
 use App\Support\Tools;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,6 +36,12 @@ function sitemapGroups(): array
     foreach (Tools::available() as $tool) {
         [$name, $params] = Tools::routeFor($tool);
         $pages[] = [$name, $params];
+    }
+
+    // As paginas de grupo do cheatsheet sao paginas de conteudo proprias
+    // (F4, ADR-183): entram como qualquer outra, com as cinco irmas.
+    foreach (CheatsheetCatalog::groups() as $group) {
+        $pages[] = ['tools.cheatsheets.group', ['group' => $group]];
     }
 
     $groups = [];
@@ -190,6 +197,21 @@ it('lista a pagina de cada tool que funciona', function () {
                     'locale' => $locale['slug'],
                     'slug' => $slug,
                 ]));
+        }
+    }
+});
+
+it('lista as paginas de grupo do cheatsheet nos cinco idiomas', function () {
+    // Escrita a mao como o teste das tools: sao as 25 paginas de referencia
+    // (F4, ADR-183), e um grupo que sumisse do catalogo cairia aqui.
+    $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+    foreach (Locales::all() as $locale) {
+        foreach (['git', 'sql', 'http', 'shell', 'docker'] as $group) {
+            expect($xml)->toContain(route('tools.cheatsheets.group', [
+                'locale' => $locale['slug'],
+                'group' => $group,
+            ]));
         }
     }
 });

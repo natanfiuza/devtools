@@ -3,6 +3,38 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versoes por fase do [SPEC](docs/SPEC.md); datas em AAAA-MM-DD.
 
+## Programa Futuro F4: cheatsheets - 2026-12-01
+
+A F4 do Programa Futuro ([ROADMAP](docs/ROADMAP.md), ADR-179) entrega uma tool
+de referencia: a busca e a copia rodam 100% no navegador, e o conteudo sai no
+HTML do servidor nas paginas de grupo. As decisoes de implementacao estao na
+[ADR-183](docs/adr/ADR-183-futuro-fase-4-cheatsheets.md) — inclusive a emenda
+datada a regra de URL plana, restrita as subpaginas do cheatsheet — e o aceite
+em [docs/acceptance/FUTURO-FASE-4.md](docs/acceptance/FUTURO-FASE-4.md).
+
+### Adicionado
+
+- **Cheatsheets** (`cheatsheets`): cinco grupos — Git, SQL, HTTP, shell e
+  Docker — com 118 trechos (piso de 20 por grupo), cada um com titulo,
+  descricao de uma linha, palavras-chave, trecho para copiar e nota opcional
+  nos comandos destrutivos; conteudo em cinco idiomas.
+- **Hub** com cards dos grupos e busca global no navegador (sem acento, tokens
+  em AND, ranking por titulo/palavras-chave/descricao/trecho), com o grupo de
+  origem e link para a ancora do item; **pagina por grupo** em
+  `/{locale}/tools/cheatsheets/{grupo}`, renderizada no servidor com navegacao
+  entre grupos, busca local, ancoras e contagem.
+- **Categoria `reference`** (icone `book-open`, ordem 210) e o card do
+  cheatsheet na home, que passa a ter dez chips de categoria.
+- **SEO**: title e description proprios por grupo nos cinco idiomas, imagem OG
+  1200x1200 compartilhada (`og/cheatsheets.png`), `BreadcrumbList` ferramentas
+  → cheatsheets → grupo e as 25 URLs de grupo no sitemap.
+
+### Alterado
+
+- A rota `tools/cheatsheets/{group}` e registrada antes da rota agrupada
+  `tools/{group}/{slug}`, como o `share-text`; as demais tools continuam com
+  URL plana.
+
 ## Programa Futuro F3: banco e schema - 2026-11-28
 
 A F3 do Programa Futuro ([ROADMAP](docs/ROADMAP.md), ADR-179) entrega tres

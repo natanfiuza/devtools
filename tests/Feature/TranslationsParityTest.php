@@ -34,7 +34,9 @@ function allTranslatedNamespaces(): array
 {
     return array_values(array_unique(array_merge(
         (array) config('locales.namespaces'),
-        ['mail', 'passwords', 'validation'],
+        // Namespaces entregues fora do payload global: e-mail, validacao e o
+        // conteudo das cheatsheets, que sai so nas paginas da tool (ADR-183).
+        ['mail', 'passwords', 'validation', 'cheatsheets'],
     )));
 }
 

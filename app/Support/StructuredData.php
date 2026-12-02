@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Support\Cheatsheets\CheatsheetCatalog;
 use Illuminate\Http\Request;
 
 /**
@@ -30,8 +31,61 @@ final class StructuredData
                 self::website(),
             ],
             'tools.show', 'tools.show.grouped' => self::tool($request),
+            'tools.cheatsheets.group' => self::cheatsheetGroup($request),
             default => [],
         };
+    }
+
+    /**
+     * O caminho de navegacao de uma pagina de grupo do cheatsheet (F4, ADR-183).
+     *
+     * O grupo nao e um SoftwareApplication: e uma pagina de referencia dentro do
+     * hub, entao o dado estruturado que descreve a pagina e o BreadcrumbList
+     * (ferramentas -> cheatsheets -> grupo). Sem grupo valido, nada sai.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function cheatsheetGroup(Request $request): array
+    {
+        $group = $request->route()?->parameter('group');
+
+        if (! is_string($group) || ! CheatsheetCatalog::hasGroup($group)) {
+            return [];
+        }
+
+        $hub = Tools::findForUrl('cheatsheets', null);
+
+        if ($hub === null || $hub['status'] !== 'available') {
+            return [];
+        }
+
+        return [[
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                [
+                    '@type' => 'ListItem',
+                    'position' => 1,
+                    'name' => (string) trans('app.nav.tools'),
+                    'item' => self::homeUrl(),
+                ],
+                [
+                    '@type' => 'ListItem',
+                    'position' => 2,
+                    'name' => (string) trans('tools.cheatsheets.name'),
+                    'item' => route('tools.show', [
+                        'locale' => Locales::slug(app()->getLocale()),
+                        'slug' => 'cheatsheets',
+                    ]),
+                ],
+                [
+                    '@type' => 'ListItem',
+                    'position' => 3,
+                    'name' => (string) trans("cheatsheets.groups.{$group}.title"),
+                    'item' => url()->current(),
+                ],
+            ],
+        ]];
     }
 
     /**

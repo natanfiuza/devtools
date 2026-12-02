@@ -17,6 +17,7 @@ export type ToolCategoryId =
     | 'security'
     | 'time'
     | 'text'
+    | 'reference'
     | 'badges'
     | 'colors';
 

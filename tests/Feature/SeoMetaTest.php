@@ -106,6 +106,26 @@ it('escreve titulo e descricao de cada pagina indexavel no HTML do servidor', fu
     }
 });
 
+it('escreve titulo, descricao e imagem de cada pagina de grupo do cheatsheet', function () {
+    // As 25 paginas de referencia (F4, ADR-183) tem meta propria por grupo e
+    // dividem a imagem do hub: uma OG por grupo seria 25 quase iguais.
+    $relative = trim((string) config('seo.image.tools_dir'), '/').'/cheatsheets.png';
+
+    foreach (Locales::all() as $code => $locale) {
+        foreach (['git', 'sql', 'http', 'shell', 'docker'] as $group) {
+            $titulo = (string) trans("cheatsheets.groups.{$group}.meta.title", [], $code);
+            $descricao = (string) trans("cheatsheets.groups.{$group}.meta.description", [], $code);
+
+            expect($this->get('/'.$locale['slug'].'/tools/cheatsheets/'.$group)->assertOk()->getContent())
+                ->toContain('<title>'.e(Seo::documentTitle($titulo)).'</title>')
+                ->toContain('<meta name="description" content="'.e($descricao).'">')
+                ->toContain('<meta property="og:title" content="'.e($titulo).'">')
+                ->toContain('<meta property="og:description" content="'.e($descricao).'">')
+                ->toContain('<meta property="og:image" content="'.seoOgUrl($relative).'">');
+        }
+    }
+});
+
 it('nao deixa o marcador {app} cru nas metas das paginas legais', function () {
     // O `{app}` e interpolado pelo vue-i18n no cliente (e por isso continua no
     // payload das traducoes); no servidor quem faz o mesmo e
@@ -320,7 +340,7 @@ it('marca como noindex as telas de conta e o desafio de dois fatores', function 
 });
 
 it('mantem as paginas publicas fora da lista de noindex', function () {
-    foreach (['home', 'pricing', 'privacy', 'terms', 'donate', 'api-docs', 'badgeforge-docs', 'tools.show', 'tools.show.grouped'] as $name) {
+    foreach (['home', 'pricing', 'privacy', 'terms', 'donate', 'api-docs', 'badgeforge-docs', 'tools.show', 'tools.show.grouped', 'tools.cheatsheets.group'] as $name) {
         $route = Route::getRoutes()->getByName($name);
 
         expect($route)->not->toBeNull("Rota ausente: {$name}");

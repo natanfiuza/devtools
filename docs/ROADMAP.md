@@ -1,7 +1,7 @@
 # ROADMAP — Programa Futuro: tools e frentes de produto
 
-Versão: 1.3
-Data: 2026-11-28
+Versão: 1.4
+Data: 2026-12-01
 Fonte de verdade da seção "Futuro" da [SPEC](./SPEC.md) (ADR-179). Sem datas: ordem + porte.
 
 ## 1. Propósito e escopo
@@ -26,7 +26,9 @@ Regras herdadas, em uma linha cada:
 - Tool client-side roda 100% no navegador; nenhuma requisição ao servidor. O `share-text` existente é a
   exceção de produto declarada, e o histórico compartilhável (F5) mexe nele, não nas tools de texto.
 - URL sempre plana: `/{locale}/tools/{slug}`. Sem `group`; um agrupamento só existe com hub de verdade,
-  como o Colors, e exigiria ADR próprio.
+  como o Colors, e exigiria ADR próprio. **Emenda de 2026-11-30 (ADR-183)**: as páginas de grupo do
+  cheatsheet (F4) usam `/{locale}/tools/cheatsheets/{grupo}`; a regra plana segue valendo para as
+  demais tools, e a exceção é só do cheatsheet.
 - Nenhum manifesto `soon` é criado por este roadmap: a tool entra no registro quando a fase começa.
 - A ordem das ondas é recomendação, não bloqueio; só as fases de produto (F5–F7) têm gate de entrada.
 - Toda string visível via i18n nos cinco idiomas; nada de texto hardcoded.
@@ -70,7 +72,7 @@ O porte nunca é o critério principal: uma tool barata que não atende demanda 
 | F1 | 1 | Conversores e diff | `data-format-converter`, `diff` | L | — | concluída em 2026-11-24 ([aceite](../acceptance/FUTURO-FASE-1.md)) |
 | F2 | 2 | CLI e ambiente | `cron-explainer`, `curl-to-code`, `env-example` | M | — | concluída em 2026-11-25 ([aceite](../acceptance/FUTURO-FASE-2.md)) |
 | F3 | 3 | Banco e schema | `ddl-to-migration`, `schema-mock-data`, `sql-explain` | L | — | concluída em 2026-11-28 ([aceite](../acceptance/FUTURO-FASE-3.md)) |
-| F4 | 4 | Referência | `cheatsheets` | S | — | planejada |
+| F4 | 4 | Referência | `cheatsheets` | S | — | concluída em 2026-12-01 ([aceite](../acceptance/FUTURO-FASE-4.md)) |
 | F5 | 5 | Histórico compartilhável | extensão do `share-text` | M | grill + ADR de entrada | planejada |
 | F6 | 5 | API pública v2 | frente de produto (sem tool) | L | grill + ADR de entrada | planejada |
 | F7 | 5 | Anúncios | frente de produto (sem tool) | M | grill + ADR de entrada | planejada |
@@ -174,6 +176,12 @@ e cópia, conteúdo nos cinco idiomas.
 - Fora: conteúdo do usuário, trechos executáveis, acompanhar versão de ferramenta externa.
 - Reuso: shell, copiar e i18n; o custo real é conteúdo e tradução, não código.
 - Candidatas a avaliar no ADR da fase: nenhuma.
+- **Emenda de 2026-11-30 (ADR-183)**: o endereçamento planejado (URL plana) ganha uma exceção —
+  o hub fica em `/{locale}/tools/cheatsheets` e **cada grupo ganha uma página própria** em
+  `/{locale}/tools/cheatsheets/{grupo}`, com título, descrição e itens no HTML e âncoras por item, para
+  que as páginas de referência sejam indexáveis de verdade. As decisões fechadas no grill estão na
+  ADR-183: cinco grupos (`git`, `sql`, `http`, `shell`, `docker`), piso de 20 itens por grupo, catálogo
+  PHP com i18n por página, busca/cópia no navegador e categoria `reference`.
 
 #### F5 — Histórico compartilhável (Onda 5, produto, porte M)
 
@@ -283,3 +291,4 @@ Perguntas que o roadmap deliberadamente **não** decide:
 | 1.1 | 2026-11-24 | F1 concluída: conversor de formatos e diff entregues, com o aceite registrado | ADR-180 |
 | 1.2 | 2026-11-25 | F2 concluída: explicador de cron, cURL para código e `.env` para exemplo, com o aceite registrado | ADR-181 |
 | 1.3 | 2026-11-28 | F3 concluída: DDL para migration, dados de exemplo e leitor de plano de execução, com o aceite registrado | ADR-182 |
+| 1.4 | 2026-12-01 | F4 concluída: cheatsheets com cinco grupos e 118 trechos, hub com busca global e 25 páginas de grupo indexáveis; emenda datada à regra de URL plana (só as subpáginas do cheatsheet) | ADR-183 |

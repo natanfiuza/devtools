@@ -86,6 +86,36 @@ it('declara a ferramenta e o caminho de navegacao na pagina da tool', function (
     ]);
 });
 
+it('declara o caminho de navegacao na pagina de grupo do cheatsheet', function () {
+    // A pagina de grupo nao e um SoftwareApplication: o dado que a descreve e
+    // o caminho ferramentas -> cheatsheets -> grupo (F4, ADR-183).
+    $blocks = structuredDataBlocks($this->get('/pt-br/tools/cheatsheets/git')->assertOk()->getContent());
+
+    expect($blocks)->toHaveCount(1)
+        ->and($blocks[0]['@type'] ?? null)->toBe('BreadcrumbList');
+
+    expect($blocks[0]['itemListElement'] ?? null)->toBe([
+        [
+            '@type' => 'ListItem',
+            'position' => 1,
+            'name' => (string) trans('app.nav.tools'),
+            'item' => url('/pt-br'),
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 2,
+            'name' => (string) trans('tools.cheatsheets.name'),
+            'item' => url('/pt-br/tools/cheatsheets'),
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 3,
+            'name' => (string) trans('cheatsheets.groups.git.title'),
+            'item' => url('/pt-br/tools/cheatsheets/git'),
+        ],
+    ]);
+});
+
 it('cobre cada ferramenta que funciona', function () {
     foreach (Tools::available() as $tool) {
         [$name, $params] = Tools::routeFor($tool);
