@@ -221,3 +221,6 @@
 - Semente: numero que inicia o gerador de dados do mock; a mesma semente, o mesmo DDL e o mesmo numero de linhas produzem sempre a mesma saida (ADR-182).
 
 
+- Cheatsheet: pagina de referencia rapida da tool `cheatsheets`, com grupos de comandos e trechos copiaveis em cinco idiomas; o hub em `/{locale}/tools/cheatsheets` mostra os grupos e a busca global, e cada grupo tem pagina propria indexavel em `/{locale}/tools/cheatsheets/{grupo}` (ADR-183).
+- Grupo de cheatsheet: grupo nomeado de trechos do cheatsheet (`git`, `sql`, `http`, `shell`, `docker`), com titulo, descricao e meta de SEO proprios; nao se confunde com o `group` de manifesto de tool (ADR-116), que e so o agrupamento de URL do catalogo.
+- Trecho: bloco de comando ou codigo de um item do cheatsheet, exibido em `<pre><code>` e copiavel item a item; fica no catalogo PHP, existe uma vez so e nao e traduzido - o que muda por idioma e titulo, descricao, palavras-chave e nota (ADR-183).

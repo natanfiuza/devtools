@@ -248,6 +248,7 @@ return [
         'security' => 'Segurança',
         'time' => 'Data e hora',
         'text' => 'Texto',
+        'reference' => 'Referência',
         'badges' => 'Imagens',
         'colors' => 'Cores',
     ],
@@ -1997,6 +1998,40 @@ return [
             'title' => 'Plano de execução de {dialect} ({format})',
             'nodes' => 'Nós',
             'findings' => 'Achados',
+        ],
+    ],
+    'cheatsheets' => [
+        'name' => 'Cheatsheets',
+        'description' => 'Referência rápida de Git, SQL, HTTP, shell e Docker: cada trecho explicado e pronto a copiar.',
+        'keywords' => 'cheatsheet, consulta rápida, referência, git, sql, http, shell, docker, comandos, trechos',
+        'intro' => 'Escolha um grupo — Git, SQL, HTTP, shell ou Docker — e copie o trecho de que precisa. Cada elemento diz o que o comando faz e avisa quando é perigoso. Tudo funciona no navegador: a página nunca chama o servidor.',
+
+        'hub' => [
+            'search_label' => 'Procurar em todas as cheatsheets',
+            'search_placeholder' => 'Procure um comando, um cabeçalho ou um termo…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada corresponde a “{query}”. Experimente outro termo.',
+            'clear' => 'Limpar procura',
+            'browse' => 'Navegue por grupo',
+            'open' => 'Abrir a cheatsheet de {group}',
+            'count' => '{count} trechos',
+        ],
+
+        'group' => [
+            'back' => 'Todas as cheatsheets',
+            'nav_label' => 'Grupos de cheatsheet',
+            'search_label' => 'Procurar em {group}',
+            'search_placeholder' => 'Procure nesta cheatsheet…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada corresponde a “{query}”. Experimente outro termo.',
+            'clear' => 'Limpar procura',
+            'count' => '{count} trechos',
+        ],
+
+        'item' => [
+            'copy' => 'Copiar o trecho “{title}”',
+            'copy_done' => 'Trecho copiado',
+            'note' => 'Atenção',
         ],
     ],
 ];

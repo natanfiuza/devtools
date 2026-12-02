@@ -248,6 +248,7 @@ return [
         'security' => 'Security',
         'time' => 'Date and time',
         'text' => 'Text',
+        'reference' => 'Reference',
         'badges' => 'Images',
         'colors' => 'Colors',
     ],
@@ -1998,6 +1999,40 @@ return [
             'title' => 'Execution plan from {dialect} ({format})',
             'nodes' => 'Nodes',
             'findings' => 'Findings',
+        ],
+    ],
+    'cheatsheets' => [
+        'name' => 'Cheatsheets',
+        'description' => 'Quick reference for Git, SQL, HTTP, shell and Docker: every snippet described, ready to copy.',
+        'keywords' => 'cheatsheet, cheat sheet, reference, git, sql, http, shell, docker, commands, snippets',
+        'intro' => 'Pick a group — Git, SQL, HTTP, shell or Docker — and copy the snippet you need. Each item says what the command does and warns you when it is dangerous. Everything runs in your browser: the page never calls the server.',
+
+        'hub' => [
+            'search_label' => 'Search across every cheat sheet',
+            'search_placeholder' => 'Search a command, a header or a term…',
+            'results' => 'Results: {count}',
+            'empty' => 'Nothing matches “{query}”. Try another term.',
+            'clear' => 'Clear search',
+            'browse' => 'Browse by group',
+            'open' => 'Open the {group} cheat sheet',
+            'count' => '{count} snippets',
+        ],
+
+        'group' => [
+            'back' => 'All cheat sheets',
+            'nav_label' => 'Cheat sheet groups',
+            'search_label' => 'Search in {group}',
+            'search_placeholder' => 'Search in this sheet…',
+            'results' => 'Results: {count}',
+            'empty' => 'Nothing matches “{query}”. Try another term.',
+            'clear' => 'Clear search',
+            'count' => '{count} snippets',
+        ],
+
+        'item' => [
+            'copy' => 'Copy the snippet “{title}”',
+            'copy_done' => 'Snippet copied',
+            'note' => 'Heads-up',
         ],
     ],
 ];

@@ -10,6 +10,7 @@ use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth\SetPasswordController;
 use App\Http\Controllers\BadgeForgeDocsController;
 use App\Http\Controllers\Base64ImageDownloadController;
+use App\Http\Controllers\CheatsheetGroupController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DonationController;
@@ -85,6 +86,14 @@ Route::prefix('{locale}')
             ->where('id', '[0-9A-HJ-KM-NP-TV-Z]{26}(?:\.[a-zA-Z0-9_-]+)?')
             ->defaults('slug', 'share-text')
             ->name('tools.share-text.view');
+
+        // Paginas de grupo do cheatsheet (F4, ADR-183): a excecao registrada a
+        // URL plana de tool. Cada grupo e uma pagina propria e indexavel; o hub
+        // continua na rota plana. Fica antes da rota agrupada de tools para nao
+        // ser capturada por ela (`tools/{group}/{slug}` casaria a mesma URL).
+        Route::get('tools/cheatsheets/{group}', CheatsheetGroupController::class)
+            ->where('group', '[a-z][a-z0-9-]*')
+            ->name('tools.cheatsheets.group');
 
         // Tools de um grupo (ADR-116): o manifest declara `group` e a URL ganha
         // um nivel - `/{locale}/tools/colors/html-color-picker`. Fica antes da

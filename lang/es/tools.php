@@ -248,6 +248,7 @@ return [
         'security' => 'Seguridad',
         'time' => 'Fecha y hora',
         'text' => 'Texto',
+        'reference' => 'Referencia',
         'badges' => 'Imágenes',
         'colors' => 'Colores',
     ],
@@ -1997,6 +1998,40 @@ return [
             'title' => 'Plan de ejecución de {dialect} ({format})',
             'nodes' => 'Nodos',
             'findings' => 'Hallazgos',
+        ],
+    ],
+    'cheatsheets' => [
+        'name' => 'Cheatsheets',
+        'description' => 'Referencia rápida de Git, SQL, HTTP, shell y Docker: cada fragmento descrito y listo para copiar.',
+        'keywords' => 'cheatsheet, referencia, git, sql, http, shell, docker, comandos, fragmentos',
+        'intro' => 'Elige un grupo — Git, SQL, HTTP, shell o Docker — y copia el fragmento que necesites. Cada elemento explica el comando y avisa cuando es peligroso. Todo funciona en el navegador: la página nunca llama al servidor.',
+
+        'hub' => [
+            'search_label' => 'Buscar en todas las cheatsheets',
+            'search_placeholder' => 'Busca un comando, una cabecera o un término…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada coincide con «{query}». Prueba otro término.',
+            'clear' => 'Borrar búsqueda',
+            'browse' => 'Explorar por grupo',
+            'open' => 'Abrir la cheatsheet de {group}',
+            'count' => '{count} fragmentos',
+        ],
+
+        'group' => [
+            'back' => 'Todas las cheatsheets',
+            'nav_label' => 'Grupos de cheatsheets',
+            'search_label' => 'Buscar en {group}',
+            'search_placeholder' => 'Busca en esta cheatsheet…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada coincide con «{query}». Prueba otro término.',
+            'clear' => 'Borrar búsqueda',
+            'count' => '{count} fragmentos',
+        ],
+
+        'item' => [
+            'copy' => 'Copiar el fragmento «{title}»',
+            'copy_done' => 'Fragmento copiado',
+            'note' => 'Atención',
         ],
     ],
 ];

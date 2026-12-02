@@ -37,6 +37,7 @@ function mvpToolSlugs(): array
         'ddl-to-migration',
         'schema-mock-data',
         'sql-explain',
+        'cheatsheets',
     ];
 }
 
@@ -122,6 +123,7 @@ it('lista para o sitemap apenas as tools que funcionam', function () {
         'ddl-to-migration',
         'schema-mock-data',
         'sql-explain',
+        'cheatsheets',
     ]);
 });
 

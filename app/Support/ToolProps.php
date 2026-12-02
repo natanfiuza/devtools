@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\Ai\AiToolProps;
 use App\Support\BadgeForge\BadgeForgeToolProps;
 use App\Support\Base64Image\Base64ImageToolProps;
+use App\Support\Cheatsheets\CheatsheetContent;
 use App\Support\Colors\ColorsToolProps;
 use App\Support\Colors\LayoutSystemToolProps;
 use App\Support\ShareText\ShareTextToolProps;
@@ -34,6 +35,9 @@ final class ToolProps
             // O picker so usa o bloco `library`: a biblioteca local do anonimo
             // e, para quem esta logado, historico e favoritos da conta (F5).
             'html-color-picker' => (object) ['library' => ColorsToolProps::library($user)],
+            // O hub recebe os cinco grupos com os itens traduzidos; as paginas
+            // de grupo sao servidas pelo CheatsheetGroupController (F4).
+            'cheatsheets' => (object) CheatsheetContent::hub(),
             default => (object) [],
         };
     }

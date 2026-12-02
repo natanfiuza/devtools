@@ -248,6 +248,7 @@ return [
         'security' => 'Segurança',
         'time' => 'Data e hora',
         'text' => 'Texto',
+        'reference' => 'Referência',
         'badges' => 'Imagens',
         'colors' => 'Cores',
     ],
@@ -1997,6 +1998,40 @@ return [
             'title' => 'Plano de execução do {dialect} ({format})',
             'nodes' => 'Nós',
             'findings' => 'Achados',
+        ],
+    ],
+    'cheatsheets' => [
+        'name' => 'Cheatsheets',
+        'description' => 'Referência rápida de Git, SQL, HTTP, shell e Docker: cada trecho explicado e pronto para copiar.',
+        'keywords' => 'cheatsheet, consulta rápida, referência, git, sql, http, shell, docker, comandos, trechos',
+        'intro' => 'Escolha um grupo — Git, SQL, HTTP, shell ou Docker — e copie o trecho que precisar. Cada item diz o que o comando faz e avisa quando é perigoso. Tudo roda no navegador: a página nunca chama o servidor.',
+
+        'hub' => [
+            'search_label' => 'Buscar em todas as cheatsheets',
+            'search_placeholder' => 'Busque um comando, um cabeçalho ou um termo…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada corresponde a “{query}”. Tente outro termo.',
+            'clear' => 'Limpar busca',
+            'browse' => 'Navegue por grupo',
+            'open' => 'Abrir a cheatsheet de {group}',
+            'count' => '{count} trechos',
+        ],
+
+        'group' => [
+            'back' => 'Todas as cheatsheets',
+            'nav_label' => 'Grupos de cheatsheet',
+            'search_label' => 'Buscar em {group}',
+            'search_placeholder' => 'Busque nesta cheatsheet…',
+            'results' => 'Resultados: {count}',
+            'empty' => 'Nada corresponde a “{query}”. Tente outro termo.',
+            'clear' => 'Limpar busca',
+            'count' => '{count} trechos',
+        ],
+
+        'item' => [
+            'copy' => 'Copiar o trecho “{title}”',
+            'copy_done' => 'Trecho copiado',
+            'note' => 'Atenção',
         ],
     ],
 ];

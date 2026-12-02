@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\ColorPalette;
 use App\Models\LayoutSystem;
+use App\Support\Cheatsheets\CheatsheetCatalog;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
@@ -63,7 +64,32 @@ final class Sitemap
             $urls = [...$urls, ...self::entries($name, $params)];
         }
 
-        return [...$urls, ...self::palettes(), ...self::layoutSystems()];
+        return [...$urls, ...self::cheatsheetGroups(), ...self::palettes(), ...self::layoutSystems()];
+    }
+
+    /**
+     * As paginas de grupo do cheatsheet, em todos os idiomas (F4, ADR-183).
+     *
+     * Sao paginas de referencia com conteudo proprio (titulo, descricao e os
+     * itens no HTML), entao entram no indice como qualquer pagina de conteudo:
+     * cinco grupos vezes cinco idiomas, cada uma com as irmas. O hub entra
+     * sozinho pelo registro de tools.
+     *
+     * @return list<array{loc: string, alternates: array<string, string>, xdefault: string}>
+     */
+    private static function cheatsheetGroups(): array
+    {
+        if (! Route::has('tools.cheatsheets.group')) {
+            return [];
+        }
+
+        $urls = [];
+
+        foreach (CheatsheetCatalog::groups() as $group) {
+            $urls = [...$urls, ...self::entries('tools.cheatsheets.group', ['group' => $group])];
+        }
+
+        return $urls;
     }
 
     /**

@@ -44,6 +44,7 @@ const MVP = [
     'ddl-to-migration',
     'schema-mock-data',
     'sql-explain',
+    'cheatsheets',
 ];
 
 /** Tool registrada por indice, com guarda: `noUncheckedIndexedAccess` esta ligado. */

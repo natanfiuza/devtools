@@ -6,6 +6,7 @@ use App\Enums\LayoutStrategy;
 use App\Models\ColorPalette;
 use App\Models\LayoutSystem;
 use App\Models\User;
+use App\Support\Cheatsheets\CheatsheetCatalog;
 use App\Support\Colors\PaletteOgStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -124,6 +125,7 @@ final class Seo
                 'description' => (string) trans('docs.badgeforge.meta.description'),
             ],
             'tools.show', 'tools.show.grouped' => self::toolMeta($request),
+            'tools.cheatsheets.group' => self::cheatsheetGroupMeta($request),
             'colors.palettes.show' => self::paletteMeta($request),
             'colors.systems.show' => self::systemMeta($request),
             'colors.profiles.show' => self::profileMeta($request),
@@ -209,6 +211,33 @@ final class Seo
         return [
             'title' => (string) trans("tools.{$slug}.name"),
             'description' => (string) trans("tools.{$slug}.description"),
+        ];
+    }
+
+    /**
+     * Metas da pagina de um grupo de cheatsheet (F4, ADR-183).
+     *
+     * Cada grupo tem title e description proprios em cada idioma - e o que
+     * torna as 25 paginas de referencia indexaveis de verdade. O grupo e
+     * conferido no catalogo, nunca usado cru da URL; o controller ja responde
+     * 404 antes, entao sem grupo valido fica o fallback do site.
+     *
+     * @return array{title: string, description: string}
+     */
+    private static function cheatsheetGroupMeta(Request $request): array
+    {
+        $group = $request->route()?->parameter('group');
+
+        if (! is_string($group) || ! CheatsheetCatalog::hasGroup($group)) {
+            return [
+                'title' => (string) config('app.name'),
+                'description' => (string) trans('app.tagline'),
+            ];
+        }
+
+        return [
+            'title' => (string) trans("cheatsheets.groups.{$group}.meta.title"),
+            'description' => (string) trans("cheatsheets.groups.{$group}.meta.description"),
         ];
     }
 
@@ -515,6 +544,14 @@ final class Seo
             $tool = Tools::findForUrl('layout-harmonizer', 'colors');
 
             return $tool === null || $tool['status'] !== 'available' ? null : 'layout-harmonizer';
+        }
+
+        // As 25 paginas de grupo do cheatsheet dividem a imagem do hub
+        // (F4, ADR-183): uma OG por grupo seria 25 imagens quase iguais.
+        if ($name === 'tools.cheatsheets.group') {
+            $tool = Tools::findForUrl('cheatsheets', null);
+
+            return $tool === null || $tool['status'] !== 'available' ? null : 'cheatsheets';
         }
 
         // So as rotas de tool tem imagem propria: nas outras nem se abre o

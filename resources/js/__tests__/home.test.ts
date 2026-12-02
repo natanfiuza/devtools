@@ -68,6 +68,7 @@ const toolTraducoes: Record<string, unknown> = {
         security: 'CAT_SEG',
         time: 'CAT_TEMPO',
         text: 'CAT_TEXTO',
+        reference: 'CAT_REFERENCIA',
         badges: 'CAT_IMAGENS',
         colors: 'CAT_CORES',
     },
@@ -370,12 +371,18 @@ describe('grid de ferramentas', () => {
         const todas = wrapper.get('[data-test="tool-chip-all"]');
         expect(todas.text()).toBe('TODAS');
         expect(todas.attributes('aria-pressed')).toBe('true');
-        expect(wrapper.findAll('[data-test^="tool-chip-"]')).toHaveLength(9);
+        // Nove categorias usadas mais o chip "todas" (F4: entrou `reference`).
+        expect(wrapper.findAll('[data-test^="tool-chip-"]')).toHaveLength(10);
 
         // SQL tem cinco tools no catalogo.
         const sql = wrapper.get('[data-test="tool-chip-sql"]');
         expect(sql.text()).toContain('CAT_SQL');
         expect(sql.attributes('aria-pressed')).toBe('false');
+
+        // Referencia tem so o cheatsheet (F4, ADR-183).
+        const reference = wrapper.get('[data-test="tool-chip-reference"]');
+        expect(reference.text()).toContain('CAT_REFERENCIA');
+        expect(reference.attributes('aria-pressed')).toBe('false');
     });
 });
 
@@ -409,6 +416,21 @@ describe('filtro por categoria', () => {
         await wrapper.get('[data-test="tool-chip-all"]').trigger('click');
 
         expect(cartoes(wrapper)).toHaveLength(allTools.length);
+    });
+});
+
+describe('filtro de referencia (F4)', () => {
+    it('mostra so o cheatsheet na categoria de referencia', async () => {
+        const wrapper = montar();
+
+        await wrapper
+            .get('[data-test="tool-chip-reference"]')
+            .trigger('click');
+
+        expect(cartoes(wrapper)).toHaveLength(1);
+        expect(cartoes(wrapper)[0]?.attributes('data-test')).toBe(
+            'tool-card-cheatsheets',
+        );
     });
 });
 

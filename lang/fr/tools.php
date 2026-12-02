@@ -248,6 +248,7 @@ return [
         'security' => 'Sécurité',
         'time' => 'Date et heure',
         'text' => 'Texte',
+        'reference' => 'Référence',
         'badges' => 'Images',
         'colors' => 'Couleurs',
     ],
@@ -1997,6 +1998,40 @@ return [
             'title' => 'Plan d\'exécution de {dialect} ({format})',
             'nodes' => 'Nœuds',
             'findings' => 'Constats',
+        ],
+    ],
+    'cheatsheets' => [
+        'name' => 'Cheatsheets',
+        'description' => 'Référence rapide pour Git, SQL, HTTP, shell et Docker : chaque extrait décrit, prêt à copier.',
+        'keywords' => 'cheatsheet, aide-mémoire, référence, git, sql, http, shell, docker, commandes, extraits',
+        'intro' => 'Choisissez un groupe — Git, SQL, HTTP, shell ou Docker — et copiez l’extrait dont vous avez besoin. Chaque élément explique la commande et vous prévient quand elle est dangereuse. Tout fonctionne dans le navigateur : la page n’appelle jamais le serveur.',
+
+        'hub' => [
+            'search_label' => 'Rechercher dans toutes les cheatsheets',
+            'search_placeholder' => 'Cherchez une commande, un en-tête ou un terme…',
+            'results' => 'Résultats : {count}',
+            'empty' => 'Rien ne correspond à « {query} ». Essayez un autre terme.',
+            'clear' => 'Effacer la recherche',
+            'browse' => 'Parcourir par groupe',
+            'open' => 'Ouvrir la cheatsheet {group}',
+            'count' => '{count} extraits',
+        ],
+
+        'group' => [
+            'back' => 'Toutes les cheatsheets',
+            'nav_label' => 'Groupes de cheatsheets',
+            'search_label' => 'Rechercher dans {group}',
+            'search_placeholder' => 'Cherchez dans cette cheatsheet…',
+            'results' => 'Résultats : {count}',
+            'empty' => 'Rien ne correspond à « {query} ». Essayez un autre terme.',
+            'clear' => 'Effacer la recherche',
+            'count' => '{count} extraits',
+        ],
+
+        'item' => [
+            'copy' => 'Copier l’extrait « {title} »',
+            'copy_done' => 'Extrait copié',
+            'note' => 'Attention',
         ],
     ],
 ];
